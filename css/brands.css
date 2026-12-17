@@ -1,0 +1,1458 @@
+/* ==========================================================================
+   URMS — Partner Brands page stylesheet
+   ========================================================================== */
+
+:root {
+  --logo-stage-bg: #F4F1EC;      /* warm off-white brand boxes (Hank's swatch) */
+  --logo-stage-hover: #EAE5DC;
+  --logo-badge-bg: rgba(255, 255, 255, 0.54);
+  --logo-badge-border: rgba(17, 17, 17, 0.16);
+  --logo-badge-text: rgba(17, 17, 17, 0.76);
+  --wall-caption-color: rgba(17, 17, 17, 0.72);
+  --wall-tile-hover: var(--logo-stage-hover);
+}
+
+[data-theme="dark"] {
+  --logo-stage-bg: #F4F1EC;
+  --logo-stage-hover: #EAE5DC;
+  --logo-badge-bg: rgba(255, 255, 255, 0.48);
+  --logo-badge-border: rgba(17, 17, 17, 0.18);
+  --logo-badge-text: rgba(17, 17, 17, 0.78);
+  --wall-caption-color: rgba(17, 17, 17, 0.74);
+  --wall-tile-hover: var(--logo-stage-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Logo Wall — separate gold boxes (5 cols desktop, 3 tablet, 2 mobile)
+   -------------------------------------------------------------------------- */
+
+.brand-wall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.brand-wall-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px 14px;
+  background: var(--logo-stage-bg);
+  isolation: isolate;
+  border: 1px solid rgba(17, 17, 17, 0.10);
+  border-top: 3px solid transparent;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.brand-wall-tile:hover,
+.brand-wall-tile:focus-visible {
+  background: var(--wall-tile-hover);
+  border-top-color: var(--orange);
+}
+
+.brand-wall-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+  padding: 12px 14px;
+  background: transparent;
+}
+
+.brand-wall-caption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wall-caption-color);
+  transition: color 0.22s ease;
+}
+
+.brand-wall-caption .arr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  transition: transform 0.25s ease;
+}
+
+.brand-wall-caption .arr svg {
+  width: 11px;
+  height: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  display: block;
+}
+
+.brand-wall-tile:hover .brand-wall-caption,
+.brand-wall-tile:focus-visible .brand-wall-caption {
+  color: var(--orange-dk);
+}
+
+.brand-wall-tile:hover .brand-wall-caption .arr,
+.brand-wall-tile:focus-visible .brand-wall-caption .arr {
+  transform: translateY(-2px);
+}
+
+/* Optical sizing modifiers so wide wordmarks & square emblems look balanced */
+.brand-logo-img {
+  max-height: 68px;
+  max-width: 176px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.brand-wall-tile:hover .brand-logo-img,
+.brand-wall-tile:focus-visible .brand-logo-img {
+  transform: translateY(-3px);
+}
+
+.brand-logo--wide {
+  max-height: 46px;
+  max-width: 192px;
+}
+
+.brand-logo--emblem {
+  max-height: 84px;
+  max-width: 164px;
+}
+
+/* --------------------------------------------------------------------------
+   Origin Filter Bar
+   -------------------------------------------------------------------------- */
+
+.brand-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand-filter-btn {
+  padding: 10px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.brand-filter-btn:hover {
+  border-color: var(--orange);
+  color: var(--accent-text);
+}
+
+.brand-filter-btn.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.brand-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Detailed Brand Cards Grid
+   -------------------------------------------------------------------------- */
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-top: 3px solid var(--orange);
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0.1, 1), box-shadow 0.35s ease;
+}
+
+.brand-card[hidden] {
+  display: none;
+}
+
+.brand-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+.brand-card.is-highlighted {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.brand-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 124px;
+  padding: 24px 32px;
+  background: var(--logo-stage-bg);
+  isolation: isolate;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-logo-stage .brand-logo-img {
+  max-height: 62px;
+  max-width: 210px;
+}
+
+.brand-logo-stage .brand-logo--wide {
+  max-height: 44px;
+  max-width: 225px;
+}
+
+.brand-logo-stage .brand-logo--emblem {
+  max-height: 76px;
+  max-width: 170px;
+}
+
+.brand-origin-badge {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--logo-badge-border);
+  background: var(--logo-badge-bg);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--logo-badge-text);
+  white-space: nowrap;
+}
+
+.brand-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 32px 24px;
+}
+
+.brand-card-body .label {
+  margin-bottom: 10px;
+}
+
+.brand-card-title {
+  font-size: clamp(23px, 2.1vw, 28px);
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.brand-card-sub {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+.brand-card-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin-bottom: 20px;
+}
+
+.brand-card-body .industry-tag-list {
+  margin-top: auto;
+}
+
+.brand-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 32px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.brand-rfq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  transition: color 0.2s ease;
+}
+
+.brand-rfq-link .arr {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.brand-rfq-link:hover,
+.brand-rfq-link:focus-visible {
+  color: var(--orange);
+}
+
+.brand-rfq-link:hover .arr,
+.brand-rfq-link:focus-visible .arr {
+  transform: translateX(4px);
+}
+
+.brand-catalog-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.brand-catalog-link:hover,
+.brand-catalog-link:focus-visible {
+  color: var(--accent-text);
+  border-color: var(--orange);
+}
+
+/* --------------------------------------------------------------------------
+   Trademark Disclaimer
+   -------------------------------------------------------------------------- */
+
+.brand-disclaimer {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .brand-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .brand-wall-tile {
+    padding: 12px 8px 10px;
+  }
+
+  .brand-wall-stage {
+    height: 92px;
+    padding: 8px 10px;
+  }
+
+  .brand-logo-img {
+    max-height: 44px;
+    max-width: 130px;
+  }
+
+  .brand-logo--wide {
+    max-height: 30px;
+    max-width: 140px;
+  }
+
+  .brand-logo--emblem {
+    max-height: 54px;
+    max-width: 120px;
+  }
+
+  .brand-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .brand-logo-stage {
+    height: 104px;
+    padding: 18px 22px;
+  }
+
+  .brand-card-body {
+    padding: 22px 22px 20px;
+  }
+
+  .brand-card-foot {
+    padding: 16px 22px 20px;
+  }
+}
+
+/* ==========================================================================
+   Logo wall: 4 brands per row, plain off-white boxes, smaller logos, and the
+   site's lit-orange divider line used as each box's border (brightest at the
+   middle of every side, fading toward the corners, with a soft orange glow).
+   ========================================================================== */
+
+:root {
+  /* the divider's colours, turned up so the line still reads next to a
+     light box (the divider itself sits on dark) */
+  --box-line-bright: rgba(255, 214, 186, 1);
+  --box-line-mid: rgba(255, 81, 2, 0.85);
+  --box-line-dim: rgba(255, 81, 2, 0.22);
+  --box-line-glow: drop-shadow(0 0 3px rgba(255, 81, 2, 0.75)) drop-shadow(0 0 12px rgba(255, 81, 2, 0.35));
+}
+
+.brand-wall {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.brand-wall-tile {
+  position: relative;
+  padding: 22px 18px 16px;
+  border: 0;
+  border-top: 0;
+}
+
+.brand-wall-tile:hover,
+.brand-wall-tile:focus-visible {
+  border-top-color: transparent;
+}
+
+/* the lit line, same gradient and glow as the site's section dividers
+   (.section::after in site.css): ::before draws the top and bottom edges,
+   ::after the left and right, each brightest in the middle of the side.
+   Real borders, so the lines draw at every screen width. */
+.brand-wall-tile::before,
+.brand-wall-tile::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  border: 0 solid transparent;
+  filter: var(--box-line-glow);
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.brand-wall-tile::before {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-image: linear-gradient(90deg, var(--box-line-dim), var(--box-line-mid) 25%, var(--box-line-bright) 50%, var(--box-line-mid) 75%, var(--box-line-dim)) 1;
+}
+
+.brand-wall-tile::after {
+  border-left-width: 1px;
+  border-right-width: 1px;
+  border-image: linear-gradient(180deg, var(--box-line-dim), var(--box-line-mid) 25%, var(--box-line-bright) 50%, var(--box-line-mid) 75%, var(--box-line-dim)) 1;
+}
+
+.brand-wall-tile:hover::before,
+.brand-wall-tile:hover::after,
+.brand-wall-tile:focus-visible::before,
+.brand-wall-tile:focus-visible::after {
+  opacity: 1;
+}
+
+/* smaller logos inside the wall boxes */
+.brand-wall-stage {
+  height: 104px;
+}
+
+.brand-wall-stage .brand-logo-img {
+  max-height: 50px;
+  max-width: 140px;
+}
+
+.brand-wall-stage .brand-logo--wide {
+  max-height: 34px;
+  max-width: 152px;
+}
+
+.brand-wall-stage .brand-logo--emblem {
+  max-height: 64px;
+  max-width: 124px;
+}
+
+@media (max-width: 1024px) {
+  .brand-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .brand-wall-tile {
+    padding: 14px 10px 10px;
+  }
+
+  .brand-wall-stage {
+    height: 84px;
+  }
+
+  /* keep two-word names like CHEVRON PHILLIPS on one line in the narrow boxes */
+  .brand-wall-caption {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  .brand-wall-stage .brand-logo-img {
+    max-height: 38px;
+    max-width: 108px;
+  }
+
+  .brand-wall-stage .brand-logo--wide {
+    max-height: 26px;
+    max-width: 116px;
+  }
+
+  .brand-wall-stage .brand-logo--emblem {
+    max-height: 48px;
+    max-width: 96px;
+  }
+}
+
+/* ==========================================================================
+   Brand name outside the box: the off-white box and its lit border wrap only
+   the logo, and the name sits underneath on the dark page. The box keeps the
+   full size it had when the name was inside it (168px tall, 132px on phones).
+   ========================================================================== */
+
+.brand-wall {
+  --wall-box-h: 168px;
+  row-gap: 30px;
+}
+
+.brand-wall-tile,
+.brand-wall-tile:hover,
+.brand-wall-tile:focus-visible {
+  padding: 0;
+  background: transparent;
+}
+
+/* keep the logo box pinned to the top so the border always lines up */
+.brand-wall-tile {
+  justify-content: flex-start;
+}
+
+.brand-wall-stage {
+  height: var(--wall-box-h);
+  padding: 16px 18px;
+  background: var(--logo-stage-bg);
+  transition: background-color 0.22s ease;
+}
+
+.brand-wall-tile:hover .brand-wall-stage,
+.brand-wall-tile:focus-visible .brand-wall-stage {
+  background: var(--wall-tile-hover);
+}
+
+/* the lit border (and its animations) frames the logo box only */
+.brand-wall-tile::before,
+.brand-wall-tile::after {
+  inset: auto;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: calc(var(--wall-box-h) + 2px);
+}
+
+.brand-wall-caption {
+  margin-top: 12px;
+  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.brand-wall-tile:hover .brand-wall-caption,
+.brand-wall-tile:focus-visible .brand-wall-caption {
+  color: var(--orange);
+}
+
+@media (max-width: 768px) {
+  .brand-wall {
+    --wall-box-h: 132px;
+    row-gap: 22px;
+  }
+
+  .brand-wall-tile {
+    padding: 0;
+  }
+
+  .brand-wall-stage {
+    padding: 10px 12px;
+  }
+
+  .brand-wall-caption {
+    margin-top: 9px;
+  }
+}
+
+/* ==========================================================================
+   Warm gray logo boxes (Hank's swatch #EAE5E1), still lit border, no motion
+   ========================================================================== */
+
+:root {
+  --logo-stage-bg: #EAE5E1;
+  --logo-stage-hover: #E1DBD6;
+  --wall-tile-hover: #E1DBD6;
+}
+
+/* ==========================================================================
+   Glowing orange divider under the numbers strip, the same line and glow
+   as the section dividers in site.css (.section::after / ::before)
+   ========================================================================== */
+
+.stats-band {
+  position: relative;
+}
+
+.stats-band::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 81, 2, 0.16), rgba(255, 81, 2, 0.34) 25%, rgba(255, 196, 160, 0.62) 50%, rgba(255, 81, 2, 0.34) 75%, rgba(255, 81, 2, 0.16));
+  filter: drop-shadow(0 0 4px rgba(255, 81, 2, 0.45)) drop-shadow(0 0 12px rgba(255, 81, 2, 0.2));
+}
+
+.stats-band::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -60px;
+  height: 120px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at center, rgba(255, 81, 2, 0.05), transparent 100%),
+              linear-gradient(to bottom, transparent, rgba(255, 81, 2, 0.02) 50%, transparent);
+}
+
+
+/* "Our partner brands" intro: the text on the right ends level with the orange rule */
+@media (min-width: 1025px) {
+  .section-head.flush { align-items: end; }
+  .section-head.flush > :last-child { padding-top: 0; }
+  .section-head.flush > :last-child .intro-text { margin-bottom: -7px; }
+}
+
+/* ==========================================================================
+   2026-12-07: no border on the logo boxes. The lit-orange edge drawn by
+   .brand-wall-tile::before / ::after is switched off; the gray box,
+   the name below it and the hover colour stay as they were.
+   ========================================================================== */
+
+.brand-wall-tile::before,
+.brand-wall-tile::after {
+  content: none;
+}
+
+/* keyboard focus still gets a visible ring now that the border is gone */
+.brand-wall-tile:focus-visible {
+  outline: none;
+}
+
+.brand-wall-tile:focus-visible .brand-wall-stage {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   2026-12-10: supply-route line art beside the brand directory intro.
+   Heading and intro text sit in the left column; on the right, lines run
+   from each origin region into URMS and on to "your plant". Static, no
+   counts. Clicking a region (or Enter/Space on it) applies that filter.
+   ========================================================================== */
+
+.section-head.dir-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 72px;
+  align-items: center;
+}
+
+.dir-routes svg {
+  display: block;
+  width: 70%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.route-lane {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.62;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease, stroke 0.3s ease;
+}
+
+.route-lane--out {
+  stroke: url(#route-out-grad);
+  stroke-width: 3.6;
+  opacity: 0.95;
+}
+
+.route-lane-glow {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.route-streams {
+  pointer-events: none;
+}
+
+.route-stream {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 0.3s ease;
+}
+
+.route-stream--in {
+  stroke: #FFB580;
+  stroke-width: 2.8;
+  stroke-dasharray: 20 120;
+  stroke-dashoffset: 20;
+  animation: routeFlowIn 3.6s cubic-bezier(0.38, 0, 0.22, 1) var(--delay, 0s) infinite;
+}
+
+.route-stream--out {
+  stroke: #FFCE9E;
+  stroke-width: 3.8;
+  stroke-dasharray: 24 120;
+  stroke-dashoffset: 24;
+  animation: routeFlowOut 1.8s cubic-bezier(0.32, 0, 0.2, 1) var(--delay, 0s) infinite;
+}
+
+@keyframes routeFlowIn {
+  0% { stroke-dashoffset: 20; opacity: 0; }
+  7% { opacity: 0.96; }
+  45% { opacity: 0.96; }
+  54% { stroke-dashoffset: -100; opacity: 0; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@keyframes routeFlowOut {
+  0% { stroke-dashoffset: 24; opacity: 0; }
+  12% { opacity: 1; }
+  58% { opacity: 1; }
+  70% { stroke-dashoffset: -100; opacity: 0; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+.dir-routes text {
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--text-soft);
+  transition: fill 0.25s ease, opacity 0.25s ease;
+}
+
+.route-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.3s ease;
+}
+
+.route-node-dot {
+  fill: var(--bg-tint);
+  stroke: var(--text-faint);
+  stroke-width: 1.6;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.route-node-pulse {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  animation: routeOriginPulse 3.6s cubic-bezier(0.15, 0.5, 0.3, 1) var(--delay, 0s) infinite;
+}
+
+@keyframes routeOriginPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  22% { transform: scale(2.15); opacity: 0; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+.route-node:hover .route-node-dot,
+.route-node:focus-visible .route-node-dot,
+.route-node.is-active .route-node-dot {
+  fill: var(--orange);
+  stroke: #FFB085;
+}
+
+.route-node:hover text,
+.route-node:focus-visible text,
+.route-node.is-active text {
+  fill: var(--orange);
+}
+
+.route-hub {
+  cursor: pointer;
+  outline: none;
+}
+
+.route-hub-ring {
+  fill: none;
+  stroke: var(--orange);
+  stroke-opacity: 0.48;
+  stroke-width: 1.2;
+  transition: stroke-opacity 0.25s ease;
+}
+
+.route-hub:hover .route-hub-ring,
+.route-hub:focus-visible .route-hub-ring {
+  stroke-opacity: 0.85;
+}
+
+.route-hub-pulse {
+  fill: none;
+  stroke: #FF6B26;
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  animation: routeHubPulse 3.6s cubic-bezier(0.15, 0.5, 0.3, 1) infinite;
+}
+
+.route-hub-pulse.p2 {
+  animation-delay: -1.8s;
+}
+
+@keyframes routeHubPulse {
+  0% { transform: scale(0.75); opacity: 0.78; }
+  100% { transform: scale(2.55); opacity: 0; }
+}
+
+.route-hub-core {
+  fill: var(--orange);
+  animation: routeHubBeat 0.9s ease-in-out -0.5s infinite;
+}
+
+.route-hub-spark {
+  fill: #FFF4EC;
+  opacity: 0.92;
+  pointer-events: none;
+  animation: routeHubBeat 0.9s ease-in-out -0.5s infinite;
+}
+
+@keyframes routeHubBeat {
+  0%, 100% { transform: scale(1); }
+  22% { transform: scale(1.09); }
+  60% { transform: scale(1); }
+}
+
+.dir-routes .route-hub text {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: var(--text);
+}
+
+.route-end-box {
+  fill: var(--bg-tint);
+  stroke: var(--text-faint);
+  stroke-width: 1.6;
+  animation: routeEndBoxPulse 0.9s ease-out -0.62s infinite;
+}
+
+.route-end-fill {
+  fill: var(--orange);
+  opacity: 0.18;
+  pointer-events: none;
+  animation: routeEndFillPulse 0.9s ease-out -0.62s infinite;
+}
+
+.route-end-pulse {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  animation: routeEndEcho 0.9s cubic-bezier(0.15, 0.5, 0.3, 1) -0.62s infinite;
+}
+
+@keyframes routeEndBoxPulse {
+  0% { stroke: #FF945E; }
+  38% { stroke: var(--orange); }
+  100% { stroke: var(--text-faint); }
+}
+
+@keyframes routeEndFillPulse {
+  0% { opacity: 0.95; transform: scale(1.08); }
+  45% { opacity: 0.32; transform: scale(0.92); }
+  100% { opacity: 0.14; transform: scale(0.86); }
+}
+
+@keyframes routeEndEcho {
+  0% { transform: scale(1); opacity: 0.78; }
+  75% { transform: scale(2.05); opacity: 0; }
+  100% { transform: scale(2.05); opacity: 0; }
+}
+
+.dir-routes .route-end text {
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  fill: var(--text-soft);
+}
+
+/* Interactive filter & hover state sync */
+.dir-routes.is-filtered .route-lane--in {
+  opacity: 0.16;
+}
+
+.dir-routes.is-filtered .route-lane--in.is-active {
+  opacity: 1;
+  stroke-width: 2.9;
+}
+
+.dir-routes.is-filtered .route-stream--in {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.dir-routes.is-filtered .route-stream--in.is-active {
+  opacity: 1;
+  animation: routeFlowIn 1.8s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+}
+
+.dir-routes.is-filtered .route-node {
+  opacity: 0.34;
+}
+
+.dir-routes.is-filtered .route-node .route-node-pulse {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+.dir-routes.is-filtered .route-node.is-active {
+  opacity: 1;
+}
+
+.dir-routes.is-filtered .route-node.is-active .route-node-pulse {
+  animation: routeOriginPulse 1.8s cubic-bezier(0.15, 0.5, 0.3, 1) infinite;
+}
+
+.dir-routes.is-filtered .route-stream--out {
+  animation-delay: -1.15s;
+}
+
+.dir-routes.is-filtered .route-stream--out.s2 {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.dir-routes.is-filtered .route-hub-core,
+.dir-routes.is-filtered .route-hub-spark {
+  animation-duration: 1.8s;
+  animation-delay: -1.15s;
+}
+
+.dir-routes.is-filtered .route-end-box,
+.dir-routes.is-filtered .route-end-fill,
+.dir-routes.is-filtered .route-end-pulse {
+  animation-duration: 1.8s;
+  animation-delay: -0.37s;
+}
+
+.dir-routes .route-lane--in.is-hover {
+  opacity: 1;
+  stroke-width: 2.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-stream,
+  .route-node-pulse,
+  .route-hub-pulse,
+  .route-hub-core,
+  .route-hub-spark,
+  .route-end-box,
+  .route-end-fill,
+  .route-end-pulse {
+    animation: none !important;
+  }
+
+  .route-stream,
+  .route-node-pulse,
+  .route-hub-pulse,
+  .route-end-pulse {
+    opacity: 0 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .section-head.dir-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .dir-routes svg {
+    margin: 0;
+  }
+}
+
+/* phones: the drawing uses the full width so the labels stay readable */
+@media (max-width: 600px) {
+  .dir-routes svg {
+    width: 100%;
+  }
+
+  .dir-routes .route-end text {
+    font-size: 21px;
+  }
+}
+
+/* 2026-12-10: "Our partner brands" intro, the text on the right now starts
+   level with "World-class" and still ends level with the orange rule.
+   Four lines at a lead size; line height follows the title, which grows
+   with the window up to 1440px. Below 1280px the earlier layout stays. */
+@media (min-width: 1280px) {
+  .section-head.flush > p.intro-text {
+    font-size: 22px;
+    line-height: min(37.4px, 2.6vw);
+    max-width: 30em;
+  }
+}
+
+/* ==========================================================================
+   2026-12-14: brand directory as 4 cards per row (3 tablet, 2 phone), like
+   the logo wall. Framed card: gray logo box, the brand name in white on a
+   solid orange bar, then origin, group, products and links. The origin
+   moved out of the logo box to the line under the name. No motion.
+   ========================================================================== */
+
+.brand-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.brand-card {
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  background: var(--surface);
+  transition: border-color 0.2s ease;
+}
+
+.brand-card:hover {
+  border-color: var(--orange);
+  transform: none;
+  box-shadow: none;
+}
+
+.brand-logo-stage {
+  height: 150px;
+  padding: 16px 18px;
+  justify-content: center;
+  border-bottom: 0;
+  transition: background-color 0.22s ease;
+}
+
+.brand-card:hover .brand-logo-stage { background: var(--logo-stage-hover); }
+
+.brand-logo-stage .brand-logo-img { max-height: 50px; max-width: 140px; }
+.brand-logo-stage .brand-logo--wide { max-height: 34px; max-width: 152px; }
+.brand-logo-stage .brand-logo--emblem { max-height: 64px; max-width: 124px; }
+
+.brand-card-body { padding: 0 20px 18px; }
+
+/* the highlighted name: full-width orange bar */
+.brand-card-title {
+  margin: 0 -20px 16px;
+  padding: 13px 20px 12px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  background: var(--orange);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.brand-origin-line {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.brand-card-body .label {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+
+.brand-card-sub {
+  font-size: 13.5px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.brand-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+
+.brand-card-body .industry-tag-list { gap: 6px; margin-top: auto; }
+.brand-card-body .industry-tag { padding: 5px 9px; font-size: 12px; }
+
+.brand-card-foot { padding: 14px 20px 18px; }
+.brand-rfq-link { font-size: 14px; }
+.brand-catalog-link { font-size: 10px; }
+
+@media (max-width: 1024px) {
+  .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 768px) {
+  .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .brand-logo-stage { height: 112px; padding: 10px 12px; }
+  .brand-logo-stage .brand-logo-img { max-height: 38px; max-width: 108px; }
+  .brand-logo-stage .brand-logo--wide { max-height: 26px; max-width: 116px; }
+  .brand-logo-stage .brand-logo--emblem { max-height: 48px; max-width: 96px; }
+  .brand-card-body { padding: 0 12px 14px; }
+  .brand-card-title { margin: 0 -12px 12px; padding: 10px 12px; min-height: 58px; font-size: 15px; }
+  .brand-card-sub { font-size: 12.5px; }
+  .brand-card-desc { font-size: 13px; }
+  .brand-card-body .industry-tag { font-size: 11px; padding: 4px 7px; }
+  .brand-card-foot { flex-direction: column; align-items: flex-start; padding: 12px 12px 14px; }
+}
+
+/* 2026-12-14: brands header uses a zoomed-out photo (brands_header_wide.jpg,
+   the same shot with more sky and sea on the left) at the normal header
+   height. Phones crop by height, so the view is shifted right to keep the
+   plant in frame. */
+.page-hero .site-img { object-position: center 56%; }
+@media (max-width: 768px) {
+  .page-hero .site-img { object-position: 66% 56%; }
+}
+
+/* ==========================================================================
+   2026-12-17: Brand Directory, one spotlight slider per origin region
+   Each region (Taiwan, Middle East, China, Americas & Europe) has its own
+   heading, prev/next arrows and counter. The centre card is in full focus,
+   neighbours are scaled down and edge-feathered. On mouse/trackpad devices,
+   resting the pointer on a faded neighbour glides it into focus (js/brands.js).
+   ========================================================================== */
+
+.brand-filters-bar {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+.rg-stack {
+  display: block;
+}
+
+.rg-section {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+.rg-section + .rg-section {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.rg-section[hidden] {
+  display: none;
+}
+
+.rg-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.rg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.rg-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.rg-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.rg-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rg-count {
+  min-width: 72px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.rg-count b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.rg-stage {
+  position: relative;
+}
+
+.rg-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  background: var(--bg-tint);
+  transform: translateY(-50%);
+}
+
+.rg-prev {
+  left: 0;
+}
+
+.rg-next {
+  right: 0;
+}
+
+.rg-track {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px max(0px, calc(50% - 210px)) 14px;
+  outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+.rg-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rg-track:focus-visible {
+  outline: 1px solid rgba(255, 81, 2, 0.45);
+  outline-offset: 6px;
+}
+
+.rg-track > .brand-card,
+.js .rg-track > .brand-card.reveal {
+  flex: 0 0 420px;
+  min-width: 0;
+  scroll-snap-align: center;
+  cursor: pointer;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 2026-12-17: size and fade follow the scroll position frame by frame.
+   js/brands.js sets --dist on each card: 0 = centred, 1 = one slot or more away. */
+.rg-track {
+  --fade-scale: 0.14;
+  --fade-opacity: 0.62;
+}
+
+.js .rg-track > .brand-card,
+.js .rg-track > .brand-card.reveal {
+  transform: scale(calc(1 - var(--fade-scale) * var(--dist, 1)));
+  opacity: calc(1 - var(--fade-opacity) * var(--dist, 1));
+  will-change: transform, opacity;
+}
+
+.rg-track > .brand-card[hidden] {
+  display: none;
+}
+
+.rg-track > .brand-card:hover:not(.is-active) {
+  border-color: var(--line-strong);
+}
+
+.rg-track > .brand-card.is-active,
+.js .rg-track > .brand-card.reveal.is-active {
+  cursor: default;
+  border-color: var(--orange);
+}
+
+.rg-track > .brand-card.is-highlighted {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange), 0 0 32px -10px rgba(255, 81, 2, 0.65);
+}
+
+.slide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.slide-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.slide-btn:hover:not(:disabled),
+.slide-btn:focus-visible:not(:disabled) {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.slide-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .rg-section + .rg-section {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .rg-head {
+    margin-bottom: 18px;
+  }
+
+  .rg-title {
+    font-size: 26px;
+  }
+
+  .rg-count {
+    display: none;
+  }
+
+  .rg-track {
+    --spot-card-w: clamp(256px, 78vw, 380px);
+    gap: 12px;
+    margin-inline: calc(var(--side) * -1);
+    padding: 6px max(0px, calc(50% - var(--spot-card-w) / 2)) 10px;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  .rg-track {
+    --fade-scale: 0.08;
+    --fade-opacity: 0.52;
+  }
+
+  .rg-track > .brand-card,
+  .js .rg-track > .brand-card.reveal {
+    flex: 0 0 var(--spot-card-w);
+  }
+
+  .slide-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-track > .brand-card,
+  .js .rg-track > .brand-card.reveal {
+    transition: none;
+  }
+}
+
+/* 2026-12-15: more breathing room between the partner-brands intro and the logo wall */
+.section-head.flush + .brand-wall { margin-top: 72px; }
+@media (max-width: 768px) { .section-head.flush + .brand-wall { margin-top: 48px; } }

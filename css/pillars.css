@@ -1,0 +1,41 @@
+/* Home page "Four pillars, One solution": expanding image panels (2026-12-10).
+   The active panel widens and shows its photo in colour with text and link;
+   the others stay narrow and dimmed. On phones the panels stack, all open. */
+.pp-panels { display: flex; gap: 2px; height: 560px; }
+.pp-panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: block; color: #fff; transition: flex-grow 0.7s cubic-bezier(0.3, 0, 0.1, 1); }
+.pp-panel.is-on { flex-grow: 2.7; }
+.pp-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) brightness(0.55); transform: scale(1.03); transition: filter 0.7s ease, transform 1.2s ease; }
+.pp-panel.is-on img { filter: none; transform: none; }
+.pp-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.35) 50%, rgba(8, 8, 8, 0.1) 100%); }
+.pp-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.6s ease; }
+.pp-panel.is-on::after { transform: scaleX(1); }
+.pp-num { position: absolute; left: 30px; top: 28px; font-family: var(--mono); font-size: 14px; font-weight: 500; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.pp-panel.is-on .pp-num { color: var(--orange); }
+.pp-body { position: absolute; left: 30px; right: 30px; bottom: 30px; }
+.pp-body h3 { font-size: clamp(22px, 2vw, 30px); line-height: 1.12; font-weight: 500; color: #fff; }
+.pp-more { display: block; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s ease, opacity 0.4s ease; }
+.pp-panel.is-on .pp-more { max-height: 220px; opacity: 1; transition-delay: 0.2s; }
+.pp-more p { font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); max-width: 30em; margin: 14px 0 22px; }
+.pp-more .view-more { color: #fff; }
+.pp-panel:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+
+@media (max-width: 1100px) {
+  .pp-panels { height: 520px; }
+  .pp-panel.is-on { flex-grow: 3.2; }
+  .pp-num { left: 22px; }
+  .pp-body { left: 22px; right: 22px; }
+}
+/* Phones, and touch tablets that cannot hover: stack the panels, all open */
+@media (max-width: 900px), (hover: none) and (max-width: 1200px) {
+  .pp-panels { flex-direction: column; height: auto; }
+  .pp-panel, .pp-panel.is-on { flex: none; height: 400px; }
+  .pp-panel img { filter: brightness(0.75); transform: none; }
+  .pp-panel::after { transform: scaleX(1); }
+  .pp-shade { background: linear-gradient(to top, rgba(8, 8, 8, 0.96) 0%, rgba(8, 8, 8, 0.85) 45%, rgba(8, 8, 8, 0.2) 80%); }
+  .pp-more { max-height: none; opacity: 1; }
+  .pp-num, .pp-panel.is-on .pp-num { left: 22px; top: 22px; color: #fff; }
+  .pp-body { left: 22px; right: 22px; bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-panel, .pp-panel img, .pp-more, .pp-panel::after { transition: none; }
+}

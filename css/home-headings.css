@@ -1,0 +1,25 @@
+/* Home page section headings "6 sectors / One platform" and "4 pillars / One solution" (2026-12-17, sample A1).
+   A tall solid orange numeral sits beside the eyebrow, title and rule, in the style of the About page 25+.
+   The numeral is aria-hidden; a visually hidden word inside the h2 keeps it reading "Six sectors". */
+.num-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: clamp(18px, 2.2vw, 34px); margin-bottom: 30px; }
+.num-head-num {
+  font-family: var(--mono); font-weight: 400; color: var(--orange);
+  font-size: clamp(190px, 21vw, 310px); line-height: 0.74; letter-spacing: -0.06em; margin-left: -0.05em;
+}
+.num-head .section-title { color: var(--text); }
+.section-head .num-head .orange-rule { margin-bottom: 4px; }
+@media (max-width: 768px) {
+  .num-head { column-gap: 14px; }
+  .num-head-num { font-size: 168px; }
+  .num-head .section-eyebrow { gap: 10px; }
+  .num-head .section-eyebrow::before { width: 24px; }
+  .section-head .num-head .orange-rule { margin: 18px 0 2px; }
+}
+
+/* Wide screens: the intro paragraph moves into the empty right-hand space, bottom-aligned with the
+   heading, with a thin orange line on its left (sample P2). Narrower screens keep it under the heading. */
+@media (min-width: 1100px) {
+  .section-head.num-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: var(--col-gap); }
+  .num-split .num-head { margin-bottom: 0; }
+  .section-head.num-split .intro-text { max-width: 34em; margin: 0; padding: 4px 0 4px 28px; border-left: 1px solid rgba(255, 81, 2, 0.55); }
+}

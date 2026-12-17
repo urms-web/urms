@@ -1,0 +1,45 @@
+/* 2026-12-10 About page "Why URMS / What makes us different": big 25+ stat with two supporting points (sample A). */
+
+/* ---------- A: giant 25+ stat hero ---------- */
+.ws-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 var(--col-gap); border-top: 1px solid var(--line); padding-top: 48px; }
+.ws-big { font-family: var(--mono); font-weight: 400; line-height: 0.82; letter-spacing: -0.06em; color: var(--orange);
+  font-size: clamp(150px, 17vw, 270px); margin: 22px 0 18px -0.04em; display: flex; align-items: flex-start; }
+.ws-plus { font-size: 0.5em; line-height: 1; margin-left: 0.04em; color: var(--text); }
+.ws-hero h3 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; }
+.ws-hero p { font-size: 17px; line-height: 1.7; color: var(--text-body); max-width: 34em; }
+.ws-side { display: flex; flex-direction: column; justify-content: flex-end; }
+.ws-item { padding: 34px 0; border-top: 1px solid var(--line); transition: border-color .4s ease; }
+.ws-item:first-child { border-top: 0; padding-top: 0; }
+.ws-item:last-child { padding-bottom: 0; }
+.ws-item .label { margin-bottom: 12px; }
+.ws-item h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.15; margin-bottom: 10px; }
+.ws-item p { font-size: 16px; line-height: 1.65; color: var(--text-body); }
+@media (max-width: 900px) {
+  .ws-wrap { grid-template-columns: 1fr; padding-top: 36px; }
+  .ws-big { font-size: clamp(130px, 40vw, 200px); }
+  .ws-side { margin-top: 44px; }
+  .ws-item:first-child { border-top: 1px solid var(--line); padding-top: 32px; }
+}
+
+/* 2026-12-17: people network animation beside the heading and intro. It spreads in behind the paragraph and
+   fades out towards the text, so the two blend; the text stays on top. */
+.section-head.why-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); grid-template-rows: auto 1fr; gap: 0 var(--col-gap); align-items: start; }
+.why-head > :not(.why-net) { grid-column: 1; position: relative; z-index: 1; }
+.why-net { position: absolute; z-index: 0; top: -40px; bottom: -24px; left: 22%; right: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, #000 62%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, #000 62%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+          mask-composite: intersect; }
+.why-net canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 900px) {
+  .section-head.why-head { grid-template-columns: minmax(0, 1fr); }
+  .why-net { position: relative; top: auto; bottom: auto; left: auto; right: auto; grid-column: 1; grid-row: auto;
+    height: 220px; margin-top: 24px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+}
+
+/* right column: two equal halves, 02 at the top line, divider in the middle */
+.ws-side { display: grid; grid-template-rows: 1fr 1fr; }
+.ws-item:last-child { padding-top: 34px; }
+@media (max-width: 900px) { .ws-side { display: flex; } }
