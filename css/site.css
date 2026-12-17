@@ -986,18 +986,18 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 
 .atlas-borders {
   fill: none;
-  stroke: #7BA6CC;
-  stroke-opacity: 0.56;
-  stroke-width: 0.56;
+  stroke: #76A0C4;
+  stroke-opacity: 0.48;
+  stroke-width: 0.52;
   stroke-linejoin: round;
   stroke-linecap: round;
   transition: stroke-opacity 0.25s ease;
 }
 .atlas-coast {
   fill: none;
-  stroke: #79A4CA;
-  stroke-opacity: 0.82;
-  stroke-width: 0.76;
+  stroke: #77A2C7;
+  stroke-opacity: 0.76;
+  stroke-width: 0.72;
   stroke-linejoin: round;
   transition: stroke-opacity 0.25s ease;
 }

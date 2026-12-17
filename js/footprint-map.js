@@ -125,9 +125,9 @@
     arcGrad.appendChild(el('stop', { offset: '1', 'stop-color': '#FF8848' }));
     defs.appendChild(arcGrad);
 
-    // Subtle elevation shadow under continents + soft warm glow for trade arcs
+    // Whisper-soft coastal shadow + soft warm glow for dotted trade arcs
     var landShadow = el('filter', { id: 'at-land-shadow', filterUnits: 'userSpaceOnUse', x: '40', y: '0', width: '944', height: '510' });
-    landShadow.appendChild(el('feGaussianBlur', { stdDeviation: '2.8' }));
+    landShadow.appendChild(el('feGaussianBlur', { stdDeviation: '2.2' }));
     defs.appendChild(landShadow);
 
     var arcGlow = el('filter', { id: 'at-glow', filterUnits: 'userSpaceOnUse', x: '40', y: '20', width: '944', height: '490' });
@@ -148,32 +148,32 @@
     gFadeX.appendChild(gMap);
     svg.appendChild(gFadeX);
 
-    // Deep midnight-navy ocean backdrop
+    // Clean, calm deep midnight-navy ocean backdrop
     gMap.appendChild(el('rect', { x: '60', y: '4', width: '904', height: '494', fill: 'url(#at-ocean)' }));
 
-    // Soft coastal drop-shadow giving landmasses subtle topographic lift above the ocean
+    // Whisper-soft coastal elevation shadow (clean, natural depth with no harsh slab)
     gMap.appendChild(el('use', {
       href: '#at-land-geo',
-      fill: '#040C17',
-      'fill-opacity': '0.72',
-      stroke: '#040C17',
-      'stroke-opacity': '0.68',
-      'stroke-width': '2.4',
+      fill: '#050E1A',
+      'fill-opacity': '0.58',
+      stroke: '#050E1A',
+      'stroke-opacity': '0.54',
+      'stroke-width': '1.8',
       'stroke-linejoin': 'round',
-      transform: 'translate(0 1.2)',
+      transform: 'translate(0 1.0)',
       filter: 'url(#at-land-shadow)',
       'pointer-events': 'none',
       'aria-hidden': 'true'
     }));
 
-    // Landmass slate-navy base fill + real Natural Earth 1:50m physical terrain relief clipped inside vector coasts
+    // Landmass slate-navy base fill + 1:10m pure matte carved hillshade terrain clipped inside vector coasts
     var gLand = el('g', { 'aria-hidden': 'true', 'pointer-events': 'none' });
     gLand.appendChild(el('use', {
       href: '#at-land-geo',
       fill: 'url(#at-land)'
     }));
     gLand.appendChild(el('image', {
-      href: 'img/footprint-relief.webp?v=1',
+      href: 'img/footprint-relief.webp?v=3',
       x: '102',
       y: '4',
       width: '836',
@@ -290,7 +290,7 @@
         'data-tier': ln.tier
       });
 
-      // Tight glow underlay + crisp base line
+      // Soft warm glow underlay + crisp dotted/beaded arc
       lg.appendChild(el('path', { d: ln.d, 'class': 'atlas-lane-glow', filter: 'url(#at-glow)' }));
       lg.appendChild(el('path', { d: ln.d, 'class': 'atlas-lane-base' }));
 
