@@ -22,4 +22,7 @@
   .section-head.num-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: var(--col-gap); }
   .num-split .num-head { margin-bottom: 0; }
   .section-head.num-split .intro-text { max-width: 34em; margin: 0; padding: 4px 0 4px 28px; border-left: 1px solid rgba(255, 81, 2, 0.55); }
+  /* 2026-12-17: paragraph centred in the free space and level with the heading words */
+  .section-head.num-split { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .section-head.num-split .intro-text { justify-self: center; max-width: 30em; margin-top: 40px; }
 }
