@@ -879,21 +879,22 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   .stat-cell, .stat-cell:first-child, .stat-cell:nth-child(odd) { padding-left: 16px; padding-right: 16px; }
 }
 
-/* Homepage: Immersed Glowing-Blue Global Supply Network Atlas.
-   Dissolves seamlessly into the dark obsidian page canvas while retaining URMS orange trade lanes. */
+/* Homepage: Dark-Navy Relief & Country-Border Global Supply Network Atlas.
+   Matches deep midnight-navy topographic cartography with URMS orange concentric
+   beacons and dotted/streaming trade arcs, dissolving into the dark canvas. */
 .section-map {
   position: relative;
   overflow-x: clip;
   isolation: isolate;
 }
-/* Soft ambient sapphire-blue glow washing gently across the page behind the map */
+/* Deep midnight-navy atmospheric wash behind the map */
 .section-map::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse 56% 78% at 68% 49%, rgba(28, 134, 248, 0.12) 0%, rgba(16, 78, 158, 0.05) 38%, transparent 72%);
+  background: radial-gradient(ellipse 62% 82% at 66% 50%, rgba(18, 46, 78, 0.34) 0%, rgba(10, 26, 48, 0.16) 44%, transparent 74%);
 }
 .section-map > .container {
   position: relative;
@@ -916,7 +917,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   gap: 8px 18px;
   padding: 0 0 12px;
   background: transparent;
-  border-bottom: 1px solid rgba(96, 197, 255, 0.16);
+  border-bottom: 1px solid rgba(114, 156, 194, 0.20);
 }
 .atlas-title {
   display: inline-flex;
@@ -927,7 +928,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #EAF4FF;
+  color: #EAF2FA;
 }
 .atlas-live-dot {
   position: relative;
@@ -954,7 +955,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(154, 212, 255, 0.66);
+  color: rgba(164, 198, 226, 0.72);
   white-space: nowrap;
 }
 
@@ -974,26 +975,52 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 }
 
 /* SVG Cartography Layers */
-.atlas-graticule,
+.atlas-relief,
+.atlas-borders,
+.atlas-coast,
 .atlas-seam,
 .atlas-regions-base,
 .atlas-lanes {
   pointer-events: none;
 }
 
+.atlas-borders {
+  fill: none;
+  stroke: #7BA6CC;
+  stroke-opacity: 0.56;
+  stroke-width: 0.56;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke-opacity 0.25s ease;
+}
+.atlas-coast {
+  fill: none;
+  stroke: #79A4CA;
+  stroke-opacity: 0.82;
+  stroke-width: 0.76;
+  stroke-linejoin: round;
+  transition: stroke-opacity 0.25s ease;
+}
+.atlas-svg.is-filtered .atlas-borders {
+  stroke-opacity: 0.42;
+}
+.atlas-svg.is-filtered .atlas-coast {
+  stroke-opacity: 0.66;
+}
+
 /* Uniform landmass dimming veil when a region is hovered or locked */
 .atlas-land-dim {
-  fill: #07101C;
+  fill: #050D18;
   fill-opacity: 0;
   transition: fill-opacity 0.24s ease;
 }
 .atlas-svg.is-filtered .atlas-land-dim {
-  fill-opacity: 0.34;
+  fill-opacity: 0.42;
 }
 
 /* Interactive continent / regional landmass hit-zones (clipped to exact coastlines) */
 .atlas-zone {
-  fill: #38BDF8;
+  fill: #5B9BD5;
   fill-opacity: 0;
   stroke: none;
   cursor: pointer;
@@ -1002,17 +1029,17 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   transition: fill 0.24s ease, fill-opacity 0.24s ease;
 }
 .atlas-svg.is-filtered .atlas-zone.is-peer {
-  fill: #38BDF8;
-  fill-opacity: 0.22;
+  fill: #5E9CD4;
+  fill-opacity: 0.10;
 }
 .atlas-zone:hover,
 .atlas-svg.is-filtered .atlas-zone.is-active {
-  fill: #5CC8FF;
-  fill-opacity: 0.44;
+  fill: #7BB6E8;
+  fill-opacity: 0.24;
 }
 .atlas-svg.is-filtered .atlas-zone.is-active.is-locked {
-  fill: #6FD0FF;
-  fill-opacity: 0.50;
+  fill: #89C2F0;
+  fill-opacity: 0.29;
 }
 
 .atlas-taiwan {
@@ -1025,19 +1052,11 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   filter: drop-shadow(0 0 4px rgba(255, 81, 2, 0.9));
 }
 
-.atlas-coord {
-  font-family: var(--mono);
-  font-size: 7.5px;
-  letter-spacing: 0.08em;
-  fill: #7DD3FC;
-  fill-opacity: 0.36;
-  user-select: none;
-}
 .atlas-seam {
   font-family: var(--mono);
   font-size: 8.5px;
   font-weight: 600;
-  fill: #FF7333;
+  fill: #FF7B3B;
   fill-opacity: 0.78;
   user-select: none;
 }
@@ -1047,7 +1066,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   transition: opacity 0.28s ease;
 }
 .atlas-svg.is-filtered .atlas-region-net {
-  opacity: 0.12;
+  opacity: 0.10;
 }
 .atlas-svg.is-filtered .atlas-region-net.is-active {
   opacity: 1;
@@ -1055,31 +1074,31 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 
 .atlas-spokes path {
   fill: none;
-  stroke: #7DD3FC;
+  stroke: #8BB6DC;
   stroke-opacity: 0.14;
   stroke-width: 0.6;
   transition: stroke 0.28s ease, stroke-opacity 0.28s ease, stroke-width 0.28s ease;
 }
 .atlas-region-net.is-active .atlas-spokes path {
   stroke: #FF7A3D;
-  stroke-opacity: 0.68;
-  stroke-width: 0.92;
+  stroke-opacity: 0.72;
+  stroke-width: 0.95;
 }
 
 .atlas-port-solid {
-  fill: #CFEFFF;
-  fill-opacity: 0.64;
+  fill: #BDD9F2;
+  fill-opacity: 0.54;
   transition: fill 0.25s ease, fill-opacity 0.25s ease;
 }
 .atlas-port-ring {
   fill: #0B1B2E;
-  stroke: #7DD3FC;
-  stroke-opacity: 0.62;
-  stroke-width: 0.9;
+  stroke: #89B4DA;
+  stroke-opacity: 0.56;
+  stroke-width: 0.85;
   transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
 }
 .atlas-region-net.is-active .atlas-port-solid {
-  fill: #FFFFFF;
+  fill: #FFF4EC;
   fill-opacity: 1;
 }
 .atlas-region-net.is-active .atlas-port-ring {
@@ -1089,7 +1108,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   stroke-width: 1.2;
 }
 
-/* Multi-Origin Trade Lanes & Curved Luminous Light-Streak Animations */
+/* Multi-Origin Dotted/Beaded Trade Arcs & Luminous Streaming Light-Streaks */
 .atlas-lane {
   transition: opacity 0.3s ease;
 }
@@ -1117,13 +1136,13 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 }
 .atlas-lane--hq .atlas-lane-glow {
   stroke: #FF5102;
-  stroke-opacity: 0.22;
-  stroke-width: 3.2;
+  stroke-opacity: 0.20;
+  stroke-width: 3.4;
 }
 .atlas-lane--cross .atlas-lane-glow {
-  stroke: #38BDF8;
-  stroke-opacity: 0.14;
-  stroke-width: 2.6;
+  stroke: #6AA4D8;
+  stroke-opacity: 0.12;
+  stroke-width: 2.4;
 }
 
 .atlas-lane-base {
@@ -1133,60 +1152,62 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 }
 .atlas-lane--hq .atlas-lane-base {
   stroke: url(#at-arc);
-  stroke-width: 1.2;
-  stroke-opacity: 0.88;
+  stroke-width: 1.85;
+  stroke-opacity: 0.94;
+  stroke-dasharray: 0.2 4.8;
 }
 .atlas-lane--cross .atlas-lane-base {
-  stroke: #7DD3FC;
-  stroke-width: 0.9;
-  stroke-opacity: 0.36;
-  stroke-dasharray: 2.5 4;
+  stroke: #8DBAE0;
+  stroke-width: 1.25;
+  stroke-opacity: 0.46;
+  stroke-dasharray: 0.15 5.0;
 }
 
 .atlas-lane--hq.is-active .atlas-lane-glow {
   stroke-opacity: 0.42;
-  stroke-width: 4.8;
+  stroke-width: 5.2;
 }
 .atlas-lane--hq.is-active .atlas-lane-base {
-  stroke: #FF8347;
-  stroke-width: 1.75;
+  stroke: #FFA36E;
+  stroke-width: 2.25;
   stroke-opacity: 1;
+  stroke-dasharray: 0.25 4.6;
 }
 .atlas-lane--cross.is-active .atlas-lane-glow {
   stroke: #FF6B2B;
-  stroke-opacity: 0.34;
-  stroke-width: 4.2;
+  stroke-opacity: 0.36;
+  stroke-width: 4.5;
 }
 .atlas-lane--cross.is-active .atlas-lane-base {
-  stroke: #FFA870;
-  stroke-width: 1.35;
-  stroke-opacity: 0.92;
-  stroke-dasharray: 3.5 3.5;
+  stroke: #FFB27D;
+  stroke-width: 1.9;
+  stroke-opacity: 0.98;
+  stroke-dasharray: 0.22 4.6;
 }
 
 /* Smooth curved shipment light-streak pulse (fade in at origin -> glide along curve -> fade out at destination) */
 .atlas-stream {
   fill: none;
   stroke-linecap: round;
-  stroke-dasharray: 14 114;
+  stroke-dasharray: 12 116;
   stroke-dashoffset: 114;
   animation: atlasStream 4.6s cubic-bezier(0.35, 0, 0.25, 1) infinite;
   pointer-events: none;
 }
 .atlas-stream--hq {
-  stroke: #FFD8BE;
-  stroke-width: 1.85;
-  filter: drop-shadow(0 0 3px rgba(255, 115, 51, 0.9));
+  stroke: #FFE2CC;
+  stroke-width: 2.0;
+  filter: drop-shadow(0 0 3.5px rgba(255, 102, 26, 0.95));
 }
 .atlas-stream--cross {
-  stroke: #9BE4FF;
+  stroke: #B8DDFC;
   stroke-width: 1.45;
-  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.85));
+  filter: drop-shadow(0 0 3px rgba(106, 168, 224, 0.8));
 }
 .atlas-lane--cross.is-active .atlas-stream--cross {
-  stroke: #FFE2C4;
-  stroke-width: 1.85;
-  filter: drop-shadow(0 0 4px rgba(255, 130, 60, 0.95));
+  stroke: #FFE6D0;
+  stroke-width: 2.0;
+  filter: drop-shadow(0 0 4px rgba(255, 118, 46, 0.95));
 }
 .atlas-svg.is-filtered .atlas-lane:not(.is-active) .atlas-stream {
   animation-play-state: paused;
@@ -1200,7 +1221,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   100% { stroke-dashoffset: -14; opacity: 0; }
 }
 
-/* Hubs, Origin Diamond Reticles & Crisp Uppercase Monospace Labels */
+/* Concentric Glowing URMS Orange Beacons & Crisp Uppercase Monospace Labels */
 .atlas-hub,
 .atlas-hq {
   cursor: pointer;
@@ -1208,54 +1229,85 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   transition: opacity 0.28s ease;
 }
 .atlas-svg.is-filtered .atlas-hub {
-  opacity: 0.2;
+  opacity: 0.22;
 }
 .atlas-svg.is-filtered .atlas-hub.is-peer {
-  opacity: 0.82;
+  opacity: 0.84;
 }
 .atlas-svg.is-filtered .atlas-hub.is-active {
   opacity: 1;
 }
 
 .atlas-hub-halo {
-  fill: #FF5102;
-  fill-opacity: 0.16;
-  transition: fill-opacity 0.25s ease;
+  opacity: 0.84;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.atlas-hub-ring-outer {
+  fill: none;
+  stroke: #FF8C4C;
+  stroke-opacity: 0.42;
+  stroke-width: 0.82;
+  transition: stroke 0.25s ease, stroke-opacity 0.25s ease, stroke-width 0.25s ease;
 }
 .atlas-hub-ring {
   fill: none;
-  stroke: #FF5102;
-  stroke-opacity: 0.6;
-  stroke-width: 0.9;
-  transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
-}
-.atlas-origin-diamond {
-  fill: none;
-  stroke: #FF8C47;
-  stroke-opacity: 0.8;
-  stroke-width: 1.05;
+  stroke: #FFA975;
+  stroke-opacity: 0.78;
+  stroke-width: 0.95;
   transition: stroke 0.25s ease, stroke-opacity 0.25s ease, stroke-width 0.25s ease;
 }
 .atlas-hub-core {
-  fill: #FFFFFF;
+  fill: #FFF4EB;
   stroke: #FF5102;
-  stroke-width: 1.5;
-  transition: fill 0.25s ease;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 3px rgba(255, 81, 2, 0.85));
+  transition: fill 0.25s ease, stroke 0.25s ease;
 }
 .atlas-hub:hover .atlas-hub-halo,
 .atlas-hub:focus-visible .atlas-hub-halo,
 .atlas-hub.is-active .atlas-hub-halo {
-  fill-opacity: 0.36;
+  opacity: 1;
+}
+.atlas-hub:hover .atlas-hub-ring-outer,
+.atlas-hub:focus-visible .atlas-hub-ring-outer,
+.atlas-hub.is-active .atlas-hub-ring-outer {
+  stroke: #FFB380;
+  stroke-opacity: 0.72;
+  stroke-width: 1.05;
 }
 .atlas-hub:hover .atlas-hub-ring,
 .atlas-hub:focus-visible .atlas-hub-ring,
-.atlas-hub.is-active .atlas-hub-ring,
-.atlas-hub:hover .atlas-origin-diamond,
-.atlas-hub:focus-visible .atlas-origin-diamond,
-.atlas-hub.is-active .atlas-origin-diamond {
-  stroke: #FFB380;
+.atlas-hub.is-active .atlas-hub-ring {
+  stroke: #FFD0B0;
   stroke-opacity: 1;
-  stroke-width: 1.35;
+  stroke-width: 1.25;
+}
+
+.atlas-hq-ring-outer {
+  fill: none;
+  stroke: #FF8C4C;
+  stroke-opacity: 0.48;
+  stroke-width: 0.88;
+  transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+}
+.atlas-hq-ring {
+  fill: none;
+  stroke: #FFC299;
+  stroke-opacity: 0.88;
+  stroke-width: 1.05;
+  transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+}
+.atlas-hq:hover .atlas-hq-ring-outer,
+.atlas-hq:focus-visible .atlas-hq-ring-outer,
+.atlas-hq.is-active .atlas-hq-ring-outer {
+  stroke-opacity: 0.82;
+  stroke-width: 1.1;
+}
+.atlas-hq:hover .atlas-hq-ring,
+.atlas-hq:focus-visible .atlas-hq-ring,
+.atlas-hq.is-active .atlas-hq-ring {
+  stroke-opacity: 1;
+  stroke-width: 1.3;
 }
 
 .atlas-region-label {
@@ -1263,9 +1315,9 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   font-size: 9.8px;
   font-weight: 500;
   letter-spacing: 0.14em;
-  fill: #EBF5FF;
+  fill: #E8F2FC;
   paint-order: stroke;
-  stroke: #07101C;
+  stroke: #081526;
   stroke-width: 3.6px;
   stroke-linejoin: round;
   transition: fill 0.25s ease;
@@ -1277,21 +1329,21 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 .atlas-hub:hover .atlas-region-label,
 .atlas-hub:focus-visible .atlas-region-label,
 .atlas-hub.is-active .atlas-region-label {
-  fill: #FF9A66;
+  fill: #FFA06B;
 }
 
 .atlas-pulse {
   fill: none;
-  stroke: #FF6A1F;
-  stroke-width: 1.4;
+  stroke: #FF7530;
+  stroke-width: 1.25;
   transform-origin: 825.4px 207.8px;
   animation: atlasHqPulse 3.8s cubic-bezier(0.15, 0.5, 0.3, 1) infinite;
   pointer-events: none;
 }
 .atlas-pulse.p2 { animation-delay: -1.9s; }
 @keyframes atlasHqPulse {
-  0% { transform: scale(0.55); opacity: 0.92; }
-  100% { transform: scale(3.1); opacity: 0; }
+  0% { transform: scale(0.65); opacity: 0.85; }
+  100% { transform: scale(3.0); opacity: 0; }
 }
 
 .atlas-hq-name {
@@ -1301,7 +1353,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   letter-spacing: 0.13em;
   fill: #FFFFFF;
   paint-order: stroke;
-  stroke: #07101C;
+  stroke: #081526;
   stroke-width: 3.8px;
   stroke-linejoin: round;
   transition: fill 0.25s ease;
@@ -1310,7 +1362,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 .atlas-hq-pill {
   fill: #FF5102;
   paint-order: stroke;
-  stroke: #07101C;
+  stroke: #081526;
   stroke-width: 2.2px;
   transition: fill 0.25s ease, filter 0.25s ease;
 }
@@ -1325,7 +1377,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 .atlas-hq:hover .atlas-hq-name,
 .atlas-hq:focus-visible .atlas-hq-name,
 .atlas-hq.is-active .atlas-hq-name {
-  fill: #FF9A66;
+  fill: #FFA06B;
 }
 .atlas-hq:hover .atlas-hq-pill,
 .atlas-hq:focus-visible .atlas-hq-pill,
@@ -1337,12 +1389,12 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 /* Seamless Floating Corridor Dock */
 .atlas-dock {
   background: transparent;
-  border-top: 1px solid rgba(96, 197, 255, 0.16);
+  border-top: 1px solid rgba(114, 156, 194, 0.20);
 }
 .atlas-tabs {
   display: flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid rgba(96, 197, 255, 0.11);
+  border-bottom: 1px solid rgba(114, 156, 194, 0.12);
   background: transparent;
 }
 .atlas-tabs:empty { display: none; }
@@ -1355,7 +1407,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(198, 226, 255, 0.58);
+  color: rgba(196, 219, 240, 0.62);
   text-align: center;
   white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
@@ -1372,12 +1424,12 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 }
 .atlas-tab:hover,
 .atlas-tab.is-hover {
-  color: #EAF4FF;
-  background: rgba(56, 189, 248, 0.07);
+  color: #EAF2FA;
+  background: rgba(102, 152, 196, 0.09);
 }
 .atlas-tab.is-active {
   color: #FFFFFF;
-  background: rgba(255, 81, 2, 0.10);
+  background: rgba(255, 81, 2, 0.11);
 }
 .atlas-tab.is-active::after {
   background: var(--orange);
@@ -1496,7 +1548,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 }
 @media (max-width: 1024px) {
   .section-map::before {
-    background: radial-gradient(ellipse 88% 58% at 50% 68%, rgba(28, 134, 248, 0.12) 0%, rgba(16, 78, 158, 0.05) 42%, transparent 74%);
+    background: radial-gradient(ellipse 88% 58% at 50% 68%, rgba(18, 46, 78, 0.34) 0%, rgba(10, 26, 48, 0.16) 44%, transparent 74%);
   }
   .split.split-map { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .footprint { max-width: 820px; margin: 0 auto; }
