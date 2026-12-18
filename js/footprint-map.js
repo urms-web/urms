@@ -615,7 +615,7 @@
     photo.decoding = 'async';
     photo.width = 1672;
     photo.height = 988;
-    photo.src = 'img/footprint-photo.webp?v=3';
+    photo.src = 'img/footprint-photo.webp?v=4';
     base.parentNode.insertBefore(photo, base.nextSibling);
     stage.classList.add('is-relief');
   })();
@@ -706,9 +706,14 @@
 
   // A shipment as a short line: faint at the tail, bright at the head; it grows out of the
   // origin hub and sinks into the destination hub.
-  var SC = { hq: ['255,122,61', '255,238,224'], cross: ['141,186,224', '236,246,255'] };
+  var SC = { hq: ['255,122,61', '255,196,160'], cross: ['141,186,224', '214,234,252'] };
+  // Shipments are long soft trails of light (not short darts): the trail runs about
+  // two-thirds of the route and drains into the hub when it arrives.
+  function spanOf(ln, cross, scale) {
+    return Math.min(260, Math.max(80, ln.len * 0.65)) * (cross ? 0.8 : 1) * (scale || 1) / ln.len;
+  }
   function drawStreak(ln, head, cross, base, scale) {
-    var span = Math.min(58, Math.max(22, ln.len * 0.2)) * (cross ? 0.8 : 1) * (scale || 1) / ln.len;
+    var span = spanOf(ln, cross, scale);
     var hf = Math.min(1, head), tf = Math.max(0, head - span);
     if (hf <= tf) return;
     var a = base * (head > 1 ? Math.max(0, 1 - (head - 1) / span) : 1);
@@ -717,8 +722,9 @@
     if (Math.abs(SB.x - SA.x) + Math.abs(SB.y - SA.y) < 0.3) return;
     var c = cross ? SC.cross : SC.hq, gr = ctx.createLinearGradient(SA.x, SA.y, SB.x, SB.y);
     gr.addColorStop(0, 'rgba(' + c[0] + ',0)');
-    gr.addColorStop(0.6, 'rgba(' + c[0] + ',0.55)');
-    gr.addColorStop(1, 'rgba(' + c[1] + ',1)');
+    gr.addColorStop(0.5, 'rgba(' + c[0] + ',0.2)');
+    gr.addColorStop(0.85, 'rgba(' + c[0] + ',0.6)');
+    gr.addColorStop(1, 'rgba(' + c[1] + ',0.95)');
     var n1 = ln.n - 1, i1 = Math.floor(hf * n1);
     ctx.beginPath();
     ctx.moveTo(SA.x, SA.y);
@@ -903,18 +909,19 @@
       if (onBeat !== cm.onBeat) { cm.onBeat = onBeat; cm.last = -1; } // no stray ripple when the mode flips
       if (onBeat) {
         var f = (now - cm.t0) / (cm.T * 1000);
-        if (f < 0 || f > 1.2) return;
+        if (f < 0 || f > 1 + spanOf(ln, cross)) return;
         if (cm.last >= 0 && cm.last < 1 && f >= 1 && !ln.edgeOut && show) ripple(ln.to, false, now);
         cm.last = f;
         if (show) drawStreak(ln, f, cross, base);
         return;
       }
-      cm.prog = (cm.prog + dt / ln.dur) % 1;
+      var S = 1 + spanOf(ln, cross); // run on until the whole trail has drained into the hub
+      cm.prog = (cm.prog + dt / (ln.dur * S / SPAN)) % 1;
       if (!show) { cm.last = -1; return; }
       var p = cm.prog;
-      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN && !ln.edgeOut) ripple(ln.to, cross, now);
+      if (cm.last >= 0 && cm.last < 1 / S && p >= 1 / S && !ln.edgeOut) ripple(ln.to, cross, now);
       cm.last = p;
-      drawStreak(ln, p * SPAN, cross, base);
+      drawStreak(ln, p * S, cross, base);
     });
 
     // Taipei flashes three rings on each heartbeat
