@@ -568,43 +568,109 @@
 
   syncVisualState();
 
-  /* ---- Motion on a canvas layer: arcs draw in, comet shipments, landing ripples, HQ pulse ----
-     Drawn on its own canvas so the SVG map never repaints while things move.
-     Skipped entirely for prefers-reduced-motion (the static map shows as is). */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cv = document.createElement('canvas');
-  if (!cv.getContext) return;
-  cv.className = 'atlas-fx';
-  cv.setAttribute('aria-hidden', 'true');
-  stage.appendChild(cv);
-  var ctx = cv.getContext('2d');
+  /* ---- Map style switch: Glow (the SVG map) or Relief (a raised-relief picture of the world,
+     lined up with the same coordinates). The picture is one still image over the base map, so
+     switching only crossfades two still layers. Runs with reduced motion too (no fade then). ---- */
+  (function () {
+    var base = stage.querySelector('.atlas-svg--base');
+    if (!base) return;
+    var KEY = 'urms-map-style', photo = null, want = false, btns = {};
 
+    function loadPhoto(done) {
+      if (!photo) {
+        photo = new Image();
+        photo.className = 'atlas-photo';
+        photo.setAttribute('aria-hidden', 'true');
+        photo.alt = '';
+        photo.decoding = 'async';
+        photo.width = 1672;
+        photo.height = 988;
+        photo.src = 'img/footprint-photo.webp?v=1';
+        base.parentNode.insertBefore(photo, base.nextSibling);
+      }
+      if (photo.complete && photo.naturalWidth) done();
+      else photo.addEventListener('load', function () { done(); });
+    }
+
+    var sw = document.createElement('div');
+    sw.className = 'atlas-style-switch';
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', 'Map style');
+    [['glow', 'Glow'], ['relief', 'Relief']].forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = o[1];
+      b.setAttribute('data-style', o[0]);
+      b.addEventListener('click', function () { setStyle(o[0], true); });
+      btns[o[0]] = b;
+      sw.appendChild(b);
+    });
+    stage.appendChild(sw);
+
+    function setStyle(st, save) {
+      want = st === 'relief';
+      btns.glow.setAttribute('aria-pressed', String(!want));
+      btns.relief.setAttribute('aria-pressed', String(want));
+      if (save) { try { localStorage.setItem(KEY, st); } catch (e) {} }
+      if (!want) { stage.classList.remove('is-relief'); return; }
+      loadPhoto(function () { if (want) stage.classList.add('is-relief'); });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved !== 'glow') {
+      // opens on the relief picture: show it as soon as it arrives, without a fade from the glow map
+      loadPhoto(function () {});
+      stage.classList.add('is-relief');
+    }
+    setStyle(saved === 'glow' ? 'glow' : 'relief', false);
+  })();
+
+  /* ---- Motion on a canvas layer: routes draw in, then a heartbeat from Taipei every few
+     seconds (a ring of light over the land, and a shipment leaves for every region together).
+     Shipments travel as short glowing lines; hubs ripple when one lands.
+     Drawn on canvases so the SVG map never repaints while things move.
+     Skipped entirely for prefers-reduced-motion (the static map shows as is). ---- */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var VB = { x: 102, y: 4, w: 836, h: 494 };
+  var HQX = 825.4, HQY = 207.8;
+
+  // Each lane's glow blur gets its own small filter area instead of the whole map,
+  // so redrawing the lanes on a tab click costs a fraction of what it did.
+  [].forEach.call(svgEl.querySelectorAll('.atlas-lane-glow'), function (p, i) {
+    var b = p.getBBox();
+    var f = el('filter', { id: 'at-glow-' + i, filterUnits: 'userSpaceOnUse', x: (b.x - 10).toFixed(1), y: (b.y - 10).toFixed(1), width: (b.width + 20).toFixed(1), height: (b.height + 20).toFixed(1) });
+    f.appendChild(el('feGaussianBlur', { stdDeviation: '2.1' }));
+    svgEl.appendChild(f);
+    p.setAttribute('filter', 'url(#at-glow-' + i + ')');
+  });
+
+  function mkCanvas(cls, before) {
+    var c = document.createElement('canvas');
+    c.className = 'atlas-fx ' + cls;
+    c.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(c, before || null);
+    return c;
+  }
+  var cv = mkCanvas('atlas-fx--top', stage.querySelector('.atlas-style-switch'));
+  if (!cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  // a second canvas under the lanes and hubs for the light on the land
+  var under = mkCanvas('atlas-fx--under', svgEl);
+  var uctx = under.getContext('2d');
+
   var dpr = 1, k = 1, ox = 0, oy = 0;
   function resize() {
     var r = stage.getBoundingClientRect();
     if (!r.width) return;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(r.width * dpr);
-    cv.height = Math.round(r.height * dpr);
+    [cv, under].forEach(function (c) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); });
     k = Math.min(r.width / VB.w, r.height / VB.h);
     ox = (r.width - VB.w * k) / 2 - VB.x * k;
     oy = (r.height - VB.h * k) / 2 - VB.y * k;
   }
   resize();
-
-  // soft glow sprites (drawn once)
-  function sprite(stops) {
-    var c = document.createElement('canvas');
-    c.width = c.height = 64;
-    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    stops.forEach(function (st) { gr.addColorStop(st[0], st[1]); });
-    g.fillStyle = gr;
-    g.fillRect(0, 0, 64, 64);
-    return c;
-  }
-  var SP_HQ = sprite([[0, 'rgba(255,248,240,1)'], [0.22, 'rgba(255,190,140,0.95)'], [0.5, 'rgba(255,102,26,0.45)'], [1, 'rgba(255,81,2,0)']]);
-  var SP_CROSS = sprite([[0, 'rgba(240,248,255,1)'], [0.22, 'rgba(190,224,252,0.9)'], [0.5, 'rgba(106,168,224,0.4)'], [1, 'rgba(106,168,224,0)']]);
+  function toMap(c) { c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy); }
+  function clearC(c, cnv) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cnv.width, cnv.height); }
 
   function hubPoint(id) {
     var g = id === 'hq' ? hqEl : svgEl.querySelector('.atlas-hub[data-region="' + id + '"]');
@@ -612,7 +678,8 @@
     return c ? { x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), g: g } : null;
   }
 
-  // sample every lane once (no per-frame geometry queries)
+  // sample every lane once (no per-frame geometry queries);
+  // Pacific crossings are two half-lanes that meet at the map edge
   var lanes = laneEls.map(function (lg) {
     var base = lg.querySelector('.atlas-lane-base');
     var len = base.getTotalLength(), n = Math.max(40, Math.round(len / 2)), xs = new Float32Array(n), ys = new Float32Array(n);
@@ -624,16 +691,17 @@
       g: lg, len: len, n: n, xs: xs, ys: ys,
       from: lg.getAttribute('data-from'), to: lg.getAttribute('data-to'), cross: lg.getAttribute('data-tier') === 'cross',
       soft: lg.classList.contains('is-overview-soft'), focusOnly: lg.classList.contains('is-focus-only'),
-      dur: parseFloat(lg.getAttribute('data-dur')) || 4.6, delay: parseFloat(lg.getAttribute('data-delay')) || 0
+      dur: parseFloat(lg.getAttribute('data-dur')) || 4.6, delay: parseFloat(lg.getAttribute('data-delay')) || 0,
+      edgeIn: xs[0] <= 62 || xs[0] >= 962, edgeOut: xs[n - 1] <= 62 || xs[n - 1] >= 962
     };
   });
   function at(ln, f, out) {
-    var p = f * (ln.n - 1), i = Math.min(ln.n - 2, Math.floor(p)), t = p - i;
+    var p = Math.max(0, Math.min(1, f)) * (ln.n - 1), i = Math.min(ln.n - 2, Math.floor(p)), t = p - i;
     out.x = ln.xs[i] + (ln.xs[i + 1] - ln.xs[i]) * t;
     out.y = ln.ys[i] + (ln.ys[i + 1] - ln.ys[i]) * t;
     return out;
   }
-  var P = { x: 0, y: 0 };
+  var P = { x: 0, y: 0 }, SA = { x: 0, y: 0 }, SB = { x: 0, y: 0 };
 
   var ripples = [];
   function ripple(id, cross, now) {
@@ -641,8 +709,88 @@
     if (c) ripples.push({ x: c.x, y: c.y, r: id === 'hq' ? 7 : 5, cross: cross, t0: now });
   }
 
-  // 1. Arcs draw in from their origin the first time the map is seen; hubs light up on arrival
-  var intro = null, drawn = true;
+  // A shipment as a short line: faint at the tail, bright at the head; it grows out of the
+  // origin hub and sinks into the destination hub.
+  var SC = { hq: ['255,122,61', '255,238,224'], cross: ['141,186,224', '236,246,255'] };
+  function drawStreak(ln, head, cross, base, scale) {
+    var span = Math.min(58, Math.max(22, ln.len * 0.2)) * (cross ? 0.8 : 1) * (scale || 1) / ln.len;
+    var hf = Math.min(1, head), tf = Math.max(0, head - span);
+    if (hf <= tf) return;
+    var a = base * (head > 1 ? Math.max(0, 1 - (head - 1) / span) : 1);
+    if (a <= 0.01) return;
+    at(ln, tf, SA); at(ln, hf, SB);
+    if (Math.abs(SB.x - SA.x) + Math.abs(SB.y - SA.y) < 0.3) return;
+    var c = cross ? SC.cross : SC.hq, gr = ctx.createLinearGradient(SA.x, SA.y, SB.x, SB.y);
+    gr.addColorStop(0, 'rgba(' + c[0] + ',0)');
+    gr.addColorStop(0.6, 'rgba(' + c[0] + ',0.55)');
+    gr.addColorStop(1, 'rgba(' + c[1] + ',1)');
+    var n1 = ln.n - 1, i1 = Math.floor(hf * n1);
+    ctx.beginPath();
+    ctx.moveTo(SA.x, SA.y);
+    for (var i = Math.ceil(tf * n1); i <= i1; i++) ctx.lineTo(ln.xs[i], ln.ys[i]);
+    ctx.lineTo(SB.x, SB.y);
+    ctx.strokeStyle = gr;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = a * 0.32;
+    ctx.lineWidth = Math.max(3.8, 2.6 / k);
+    ctx.stroke();
+    ctx.globalAlpha = a;
+    ctx.lineWidth = Math.max(1.6, 1.1 / k);
+    ctx.stroke();
+  }
+
+  // Heartbeat light: a ring from Taipei sweeping over the land (masked to the coastline)
+  var LQ = 1.2, lm = null, wv = null, wg = null, waveT0 = -1e9, waveOn = false;
+  if (window.Path2D) {
+    lm = document.createElement('canvas');
+    lm.width = Math.round(VB.w * LQ); lm.height = Math.round(VB.h * LQ);
+    var lg0 = lm.getContext('2d');
+    lg0.setTransform(LQ, 0, 0, LQ, -VB.x * LQ, -VB.y * LQ);
+    lg0.fillStyle = '#fff';
+    lg0.fill(new Path2D(DATA.land), 'evenodd');
+    wv = document.createElement('canvas');
+    wv.width = lm.width; wv.height = lm.height;
+    wg = wv.getContext('2d');
+  }
+  var WRAP = 1073.8, SEAM = 330;
+  function drawWave(now) {
+    var R = (now - waveT0) / 1000 * 290;
+    clearC(uctx, under);
+    if (!wg || R < 0 || R > 980) { waveOn = false; return; }
+    waveOn = true;
+    var a = 0.42 * Math.pow(1 - R / 980, 1.2);
+    wg.setTransform(1, 0, 0, 1, 0, 0);
+    wg.globalCompositeOperation = 'source-over';
+    wg.clearRect(0, 0, wv.width, wv.height);
+    wg.setTransform(LQ, 0, 0, LQ, -VB.x * LQ, -VB.y * LQ);
+    // the ring also wraps across the Pacific to reach the Americas; the two blend over the Atlantic
+    wg.globalCompositeOperation = 'lighter';
+    [HQX, HQX - WRAP].forEach(function (cx, wi) {
+      var gr = wg.createRadialGradient(cx, HQY, Math.max(0, R - 80), cx, HQY, R + 6);
+      gr.addColorStop(0, 'rgba(110,180,255,0)');
+      gr.addColorStop(0.62, 'rgba(120,190,255,' + (a * 0.4).toFixed(3) + ')');
+      gr.addColorStop(0.92, 'rgba(210,236,255,' + a.toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(210,236,255,0)');
+      wg.fillStyle = gr;
+      if (wi === 0) wg.fillRect(SEAM + 50, VB.y, VB.x + VB.w - SEAM - 50, VB.h);
+      else wg.fillRect(VB.x, VB.y, SEAM - 50 - VB.x, VB.h);
+      for (var sx = SEAM - 50; sx < SEAM + 50; sx += 5) {
+        var r0 = (sx + 2.5 - (SEAM - 50)) / 100;
+        wg.globalAlpha = wi === 0 ? r0 : 1 - r0;
+        wg.fillRect(sx, VB.y, 5, VB.h);
+      }
+      wg.globalAlpha = 1;
+    });
+    wg.setTransform(1, 0, 0, 1, 0, 0);
+    wg.globalCompositeOperation = 'destination-in';
+    wg.drawImage(lm, 0, 0);
+    toMap(uctx);
+    uctx.drawImage(wv, VB.x, VB.y, VB.w, VB.h);
+  }
+
+  // 1. Routes draw in from their origin the first time the map is seen; hubs light up on arrival
+  var intro = null, drawn = true, nextBeat = 0;
   if ('IntersectionObserver' in window) {
     drawn = false;
     svgEl.classList.add('is-pre');
@@ -653,7 +801,12 @@
     order.forEach(function (ln, i) {
       ln.drawDelay = (ln.cross ? 900 + i * 70 : i * 160) + 250;
       ln.drawDur = Math.min(1400, 500 + ln.len * 2.4);
+      if (ln.edgeIn) {
+        // second half of a Pacific crossing starts when the first half reaches the edge
+        order.forEach(function (o) { if (o !== ln && o.from === ln.from && o.to === ln.to && o.edgeOut) ln.after = o; });
+      }
     });
+    order.forEach(function (ln) { if (ln.after) ln.drawDelay = ln.after.drawDelay + ln.after.drawDur * 0.85; });
     var introIo = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting && entries[0].intersectionRatio > 0.35) {
         introIo.disconnect();
@@ -681,22 +834,20 @@
       if (q < 1) done = false;
       if (q <= 0) return;
       q = ease(Math.min(1, q));
-      if (q >= 0.97) { lightHub(ln.from, now); lightHub(ln.to, now); }
-      var step = ln.cross ? 5.15 : 5, upto = q * ln.len;
+      if (q >= 0.97) { if (!ln.edgeIn) lightHub(ln.from, now); if (!ln.edgeOut) lightHub(ln.to, now); }
+      var step = ln.cross ? 5.15 : 5, upto = q * ln.len, rd = ln.cross ? 0.62 : 0.92;
       ctx.globalAlpha = (ln.cross ? 0.46 : 0.94) * (ln.soft ? 0.56 : 1);
       ctx.fillStyle = ln.cross ? '#8DBAE0' : '#FF7A3D';
       ctx.beginPath();
       for (var d = 0; d <= upto; d += step) {
         at(ln, d / ln.len, P);
-        ctx.moveTo(P.x + (ln.cross ? 0.62 : 0.92), P.y);
-        ctx.arc(P.x, P.y, ln.cross ? 0.62 : 0.92, 0, Math.PI * 2);
+        ctx.moveTo(P.x + rd, P.y);
+        ctx.arc(P.x, P.y, rd, 0, Math.PI * 2);
       }
       ctx.fill();
-      if (q < 1) { // bright leading head
-        at(ln, q, P);
-        ctx.globalAlpha = 1;
+      if (q < 1) { // bright leading line
         ctx.globalCompositeOperation = 'lighter';
-        ctx.drawImage(ln.cross ? SP_CROSS : SP_HQ, P.x - 4, P.y - 4, 8, 8);
+        drawStreak(ln, q, ln.cross, 1, 0.7);
         ctx.globalCompositeOperation = 'source-over';
       }
     });
@@ -705,60 +856,76 @@
       intro = null;
       svgEl.classList.remove('is-drawing'); // the SVG lanes fade in and take over from the canvas dots
       drawn = true;
+      nextBeat = now + 250;
     }
   }
 
-  // 2. Comet shipments with a fading tail; the hub ripples when one lands
-  var TAIL = 14, SPAN = 1.15;
-  var comets = lanes.map(function (ln) { return { ln: ln, prog: (ln.delay / ln.dur) % 1, last: -1 }; });
+  // 2. Shipments. Taipei's leave together on each heartbeat; the other routes run on a loop.
+  var SPAN = 1.15, SPEED = 150, BEAT_MS = 6800, hqFlash = -1e9;
+  var comets = lanes.map(function (ln) {
+    return { ln: ln, beat: !ln.cross, prog: (ln.delay / ln.dur) % 1, last: -1, t0: -1e9, T: Math.max(1.1, ln.len / SPEED), lag: 0 };
+  });
+  comets.forEach(function (cm) {
+    if (!cm.beat || !cm.ln.edgeIn) return;
+    // the second half of a Pacific crossing leaves when the first half reaches the edge
+    comets.forEach(function (o) { if (o !== cm && o.ln.from === cm.ln.from && o.ln.to === cm.ln.to && o.ln.edgeOut) cm.lag = o.T; });
+  });
+  function fireBeat(now) {
+    waveT0 = now;
+    hqFlash = now;
+    comets.forEach(function (cm) { if (cm.beat) cm.t0 = now + cm.lag * 1000; });
+  }
 
   var onScreen = true, raf = 0, lastNow = 0;
   function frame(now) {
     raf = 0;
     var dt = Math.min(64, now - lastNow) / 1000;
     lastNow = now;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+    clearC(ctx, cv);
+    toMap(ctx);
+    var filtered = svgEl.classList.contains('is-filtered');
 
     if (intro) drawIntro(now);
+    if (drawn && now >= nextBeat) { fireBeat(now); nextBeat = now + BEAT_MS; }
+    if (waveOn || now - waveT0 < 4000) drawWave(now);
 
-    var filtered = svgEl.classList.contains('is-filtered');
     ctx.globalCompositeOperation = 'lighter';
     comets.forEach(function (cm) {
       var ln = cm.ln;
-      cm.prog = (cm.prog + dt / ln.dur) % 1;
       var active = filtered && ln.g.classList.contains('is-active');
       var show = drawn && (filtered ? active : !ln.focusOnly);
-      if (!show) { cm.last = -1; return; }
-      var p = cm.prog;
-      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN) ripple(ln.to, ln.cross && !active, now);
-      cm.last = p;
-      var spr = (ln.cross && !active) ? SP_CROSS : SP_HQ;
+      var cross = ln.cross && !active;
       var base = active ? 1 : ln.cross ? 0.7 : 1;
       if (!filtered && ln.soft) base *= 0.45;
-      var head = p * SPAN;
-      for (var t = 0; t < TAIL; t++) {
-        var f = head - t * 0.012;
-        if (f < 0 || f > 1) continue;
-        at(ln, f, P);
-        var s = t === 0 ? 6.4 : Math.max(1.6, 5.2 - t * 0.3);
-        ctx.globalAlpha = base * (t === 0 ? 1 : (1 - t / TAIL) * 0.8);
-        ctx.drawImage(spr, P.x - s / 2, P.y - s / 2, s, s);
+      if (cm.beat) {
+        var f = (now - cm.t0) / (cm.T * 1000);
+        if (f < 0 || f > 1.2) return;
+        if (cm.last >= 0 && cm.last < 1 && f >= 1 && !ln.edgeOut && show) ripple(ln.to, false, now);
+        cm.last = f;
+        if (show) drawStreak(ln, f, cross, base);
+        return;
       }
+      cm.prog = (cm.prog + dt / ln.dur) % 1;
+      if (!show) { cm.last = -1; return; }
+      var p = cm.prog;
+      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN && !ln.edgeOut) ripple(ln.to, cross, now);
+      cm.last = p;
+      drawStreak(ln, p * SPAN, cross, base);
     });
 
-    // HQ pulse (two rings, 3.8s period)
+    // Taipei flashes three rings on each heartbeat
     ctx.globalCompositeOperation = 'source-over';
     var hqDim = filtered && !hqEl.classList.contains('is-active') && !hqEl.classList.contains('is-peer');
     if (!hqDim) {
-      for (var r = 0; r < 2; r++) {
-        var ph = ((now / 3800) + r * 0.5) % 1, e = 1 - Math.pow(1 - ph, 3);
-        ctx.globalAlpha = 0.85 * (1 - ph);
-        ctx.strokeStyle = '#FF7530';
-        ctx.lineWidth = 1.25;
+      ctx.strokeStyle = '#FF7530';
+      ctx.lineWidth = 1.4;
+      for (var r = 0; r < 3; r++) {
+        var ph = (now - hqFlash - r * 230) / 1500;
+        if (ph < 0 || ph > 1) continue;
+        var e = 1 - Math.pow(1 - ph, 3);
+        ctx.globalAlpha = 0.9 * (1 - ph);
         ctx.beginPath();
-        ctx.arc(825.4, 207.8, 11.5 * (0.65 + 2.35 * e), 0, Math.PI * 2);
+        ctx.arc(HQX, HQY, 9 + 62 * e, 0, Math.PI * 2);
         ctx.stroke();
       }
     }

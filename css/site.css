@@ -2982,3 +2982,60 @@ a.industry-tag:hover::after, a.industry-tag:focus-visible::after { width: 1em; m
   box-shadow: none;
   transform: scale(0.8);
 }
+
+/* 2026-12-18: home map Glow / Relief switch. The relief picture (img/footprint-photo.webp) sits over
+   the base map and crossfades with it; edges feather into the page like the glow map. */
+.atlas-stage > .atlas-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5.5%, #000 94.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6.5%, #000 92.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 0, #000 5.5%, #000 94.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6.5%, #000 92.5%, transparent 100%);
+          mask-composite: intersect;
+}
+.atlas-stage > .atlas-svg--base { transition: opacity 0.6s ease; }
+.atlas-stage.is-relief > .atlas-photo { opacity: 1; }
+.atlas-stage.is-relief > .atlas-svg--base { opacity: 0; }
+.atlas-style-switch {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  padding: 2px;
+  background: rgba(8, 15, 28, 0.82);
+  border: 1px solid rgba(160, 190, 230, 0.22);
+  border-radius: 2px;
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+}
+.atlas-style-switch button {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9FB3CB;
+  background: transparent;
+  border: 0;
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.atlas-style-switch button:hover { color: #E8F2FC; }
+.atlas-style-switch button[aria-pressed="true"] { color: #FFFFFF; background: rgba(255, 81, 2, 0.9); }
+.atlas-style-switch button:focus-visible { outline: 1px solid #FF7A3D; outline-offset: 1px; }
+@media (max-width: 640px) {
+  .atlas-style-switch { top: 6px; right: 8px; }
+  .atlas-style-switch button { font-size: 9px; padding: 5px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-stage > .atlas-photo,
+  .atlas-stage > .atlas-svg--base { transition: none; }
+}
