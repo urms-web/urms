@@ -872,6 +872,21 @@
     comets.forEach(function (cm) { cm.t0 = now + cm.lag * 1000; });
   }
 
+  // Hovering or clicking a region tab beats straight away for the region now shown,
+  // then the rhythm carries on from there.
+  var shownId = 'all', beatNow = false;
+  tabButtons.forEach(function (btn) {
+    ['mouseenter', 'mouseleave', 'click'].forEach(function (ev) {
+      btn.addEventListener(ev, function () {
+        var id = hoveredId || lockedId;
+        if (id === shownId) return;
+        shownId = id;
+        beatNow = true;
+        startLoop();
+      });
+    });
+  });
+
   var onScreen = true, raf = 0, lastNow = 0;
   function frame(now) {
     raf = 0;
@@ -882,7 +897,8 @@
     var filtered = svgEl.classList.contains('is-filtered');
 
     if (intro) drawIntro(now);
-    if (drawn && now >= nextBeat) { fireBeat(now); nextBeat = now + BEAT_MS; }
+    if (drawn && (beatNow || now >= nextBeat)) { fireBeat(now); nextBeat = now + BEAT_MS; }
+    beatNow = false;
     if (waveOn || now - waveT0 < 4000) drawWave(now);
 
     ctx.globalCompositeOperation = 'lighter';
