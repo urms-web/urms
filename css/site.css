@@ -1184,33 +1184,31 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   stroke-dasharray: 0.22 4.6;
 }
 
-/* Motion (js/footprint-map.js): arcs draw in on first view, comet shipments, landing ripples */
+/* Layers: static base map, live SVG (tabs, lanes, hubs) and the motion canvas (js/footprint-map.js).
+   Each is its own compositing layer so moving shipments never repaint the map. */
+.atlas-stage > .atlas-svg,
+.atlas-stage > .atlas-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.atlas-fx {
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5.5%, #000 94.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6.5%, #000 92.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 0, #000 5.5%, #000 94.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6.5%, #000 92.5%, transparent 100%);
+          mask-composite: intersect;
+}
+/* First view: lanes are drawn on the canvas, hubs appear as their route arrives */
+.atlas-lanes { transition: opacity 0.5s ease; }
+.atlas-svg.is-pre .atlas-lanes,
+.atlas-svg.is-drawing .atlas-lanes,
 .atlas-svg.is-pre .atlas-hub,
 .atlas-svg.is-pre .atlas-hq,
 .atlas-svg.is-drawing .atlas-hub:not(.is-lit),
 .atlas-svg.is-drawing .atlas-hq:not(.is-lit) { opacity: 0; }
-.atlas-svg.is-drawing .atlas-hub.is-lit,
-.atlas-svg.is-drawing .atlas-hq.is-lit { opacity: 1; transition: opacity 0.45s ease; }
-.atlas-comet.is-hq circle { fill: #FFD9BF; filter: drop-shadow(0 0 2.5px rgba(255, 102, 26, 0.95)); }
-.atlas-comet.is-hq circle.head { fill: #FFF6EE; }
-.atlas-comet.is-cross { opacity: 0.7; }
-.atlas-comet.is-cross circle { fill: #BFE0FC; filter: drop-shadow(0 0 2px rgba(106, 168, 224, 0.85)); }
-.atlas-svg:not(.is-filtered) .atlas-comet.is-soft { opacity: 0.4; }
-.atlas-svg.is-filtered .atlas-comet.is-cross { opacity: 1; }
-.atlas-svg.is-filtered .atlas-comet.is-cross circle { fill: #FFE6D0; filter: drop-shadow(0 0 2.5px rgba(255, 118, 46, 0.95)); }
-.atlas-ripple {
-  fill: none;
-  stroke: #FF7A3D;
-  stroke-width: 1.1;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: atlasRipple 1.2s cubic-bezier(0.15, 0.5, 0.3, 1) forwards;
-}
-.atlas-ripple.is-cross { stroke: #8DBAE0; }
-@keyframes atlasRipple {
-  from { transform: scale(0.6); opacity: 0.9; }
-  to { transform: scale(2.8); opacity: 0; }
-}
 
 /* Concentric Glowing URMS Orange Beacons & Crisp Uppercase Monospace Labels */
 .atlas-hub,
@@ -1310,19 +1308,6 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   fill: #FFA06B;
 }
 
-.atlas-pulse {
-  fill: none;
-  stroke: #FF7530;
-  stroke-width: 1.25;
-  transform-origin: 825.4px 207.8px;
-  animation: atlasHqPulse 3.8s cubic-bezier(0.15, 0.5, 0.3, 1) infinite;
-  pointer-events: none;
-}
-.atlas-pulse.p2 { animation-delay: -1.9s; }
-@keyframes atlasHqPulse {
-  0% { transform: scale(0.65); opacity: 0.85; }
-  100% { transform: scale(3.0); opacity: 0; }
-}
 
 .atlas-hq-name {
   font-family: var(--mono);
@@ -1510,8 +1495,7 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
 .split-map .text-col p { color: color-mix(in srgb, var(--text) 94%, var(--bg)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .atlas-live-dot::after,
-  .atlas-pulse { animation: none; opacity: 0; }
+  .atlas-live-dot::after { animation: none; opacity: 0; }
 }
 
 @media (max-width: 1180px) {

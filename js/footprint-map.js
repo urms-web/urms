@@ -53,10 +53,19 @@
     return 'M' + px + ' ' + py + 'Q' + mx.toFixed(1) + ' ' + (my - lift).toFixed(1) + ' ' + hx + ' ' + hy;
   }
 
+  // Two stacked SVG layers: a static base (ocean, glowing land, relief, borders) that is
+  // painted once, and a light live layer (tab highlights, lanes, hubs) on top. Moving
+  // things are drawn on a canvas above both, so the heavy base never repaints.
   function buildSvg() {
+    var base = el('svg', {
+      viewBox: '102 4 836 494',
+      'class': 'atlas-svg atlas-svg--base',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
     var svg = el('svg', {
       viewBox: '102 4 836 494',
-      'class': 'atlas-svg',
+      'class': 'atlas-svg atlas-svg--live',
       role: 'img',
       'aria-label': 'Interactive URMS multi-origin global supply network map showing Taipei HQ, China, Middle East and North America sourcing origins serving Southeast Asia, South Asia, Europe, Africa and South America'
     });
@@ -157,19 +166,24 @@
     landClip.appendChild(el('use', { href: '#at-land-geo' }));
     defs.appendChild(landClip);
 
-    svg.appendChild(defs);
+    base.appendChild(defs); // ids are document-wide, so the live layer uses these defs too
 
-    // Feathered cartography & trade-lanes wrapper so edges dissolve into #111111 while labels stay crisp
-    var gFadeX = el('g', { mask: 'url(#at-stage-fx)' });
-    var gMap = el('g', { mask: 'url(#at-stage-fy)' });
-    gFadeX.appendChild(gMap);
-    svg.appendChild(gFadeX);
+    // Feathered cartography & trade-lanes wrappers so edges dissolve into #111111 while labels stay crisp
+    function fadeWrap(target) {
+      var gx = el('g', { mask: 'url(#at-stage-fx)' });
+      var gy = el('g', { mask: 'url(#at-stage-fy)' });
+      gx.appendChild(gy);
+      target.appendChild(gx);
+      return gy;
+    }
+    var gBase = fadeWrap(base);
+    var gMap = fadeWrap(svg);
 
     // Clean, calm deep midnight-navy ocean backdrop
-    gMap.appendChild(el('rect', { x: '60', y: '4', width: '904', height: '494', fill: 'url(#at-ocean)' }));
+    gBase.appendChild(el('rect', { x: '60', y: '4', width: '904', height: '494', fill: 'url(#at-ocean)' }));
 
     // Whisper-soft coastal elevation shadow (clean, natural depth with no harsh slab)
-    gMap.appendChild(el('use', {
+    gBase.appendChild(el('use', {
       href: '#at-land-geo',
       fill: '#050E1A',
       'fill-opacity': '0.58',
@@ -184,12 +198,12 @@
     }));
 
     // Land glow spilling from every coast into the sea, then a tight bright rim
-    gMap.appendChild(el('use', {
+    gBase.appendChild(el('use', {
       href: '#at-land-geo', fill: '#4E9BE0', 'fill-opacity': '0.26',
       stroke: '#4E9BE0', 'stroke-width': '4', 'stroke-opacity': '0.2',
       filter: 'url(#at-land-halo)', 'pointer-events': 'none', 'aria-hidden': 'true'
     }));
-    gMap.appendChild(el('use', {
+    gBase.appendChild(el('use', {
       href: '#at-land-geo', fill: 'none', stroke: '#8CC4F5', 'stroke-width': '2.4', 'stroke-opacity': '0.26',
       filter: 'url(#at-land-rim)', 'pointer-events': 'none', 'aria-hidden': 'true'
     }));
@@ -211,7 +225,7 @@
       'class': 'atlas-relief'
     }));
     gLand.appendChild(el('rect', { x: '60', y: '4', width: '904', height: '494', fill: 'url(#at-land-lit)', 'clip-path': 'url(#at-land-clip)' }));
-    gMap.appendChild(gLand);
+    gBase.appendChild(gLand);
 
     // Uniform landmass dimming veil when a region is focused (prevents seams on non-zone landmasses)
     gMap.appendChild(el('rect', {
@@ -238,7 +252,7 @@
 
     // Crisp fine Natural Earth 1:50m national country borders + vector coastline outline
     if (DATA.borders) {
-      gMap.appendChild(el('path', {
+      gBase.appendChild(el('path', {
         d: DATA.borders,
         'class': 'atlas-borders',
         'clip-path': 'url(#at-land-clip)',
@@ -246,7 +260,7 @@
         'aria-hidden': 'true'
       }));
     }
-    gMap.appendChild(el('use', {
+    gBase.appendChild(el('use', {
       href: '#at-land-geo',
       'class': 'atlas-coast',
       'pointer-events': 'none',
@@ -271,7 +285,7 @@
     gSeam.appendChild(el('text', { x: '69', y: '142', 'text-anchor': 'start' }, '»'));
     gSeam.appendChild(el('text', { x: '955', y: '300', 'text-anchor': 'end' }, '»'));
     gSeam.appendChild(el('text', { x: '69', y: '300', 'text-anchor': 'start' }, '»'));
-    gMap.appendChild(gSeam);
+    gBase.appendChild(gSeam);
 
     // Layer 1: Regional port spokes & terminal dots (per region)
     var gRegionsBase = el('g', { 'class': 'atlas-regions-base' });
@@ -364,8 +378,6 @@
       'data-region': 'hq'
     });
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '46', fill: 'url(#at-hq-halo)', 'pointer-events': 'none' }));
-    gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '11.5', 'class': 'atlas-pulse' }));
-    gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '11.5', 'class': 'atlas-pulse p2' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '12.6', 'class': 'atlas-hq-ring-outer', 'pointer-events': 'none' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '7.8', 'class': 'atlas-hq-ring', 'pointer-events': 'none' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '4.4', fill: '#FF5102' }));
@@ -378,7 +390,7 @@
     gHq.appendChild(badge);
     svg.appendChild(gHq);
 
-    return svg;
+    return { base: base, svg: svg };
   }
 
   var stage = host.querySelector('.atlas-stage');
@@ -388,8 +400,10 @@
 
   if (!stage) return;
   stage.innerHTML = '';
-  var svgEl = buildSvg();
-  stage.appendChild(svgEl);
+  var layers = buildSvg();
+  stage.appendChild(layers.base);
+  stage.appendChild(layers.svg);
+  var svgEl = layers.svg;
 
   // Build 10 sleek region selector tabs (fits 1 crisp line on desktop)
   var tabButtons = [];
@@ -554,139 +568,215 @@
 
   syncVisualState();
 
-  /* ---- Motion: arcs draw in, then comet shipments with landing ripples ----
+  /* ---- Motion on a canvas layer: arcs draw in, comet shipments, landing ripples, HQ pulse ----
+     Drawn on its own canvas so the SVG map never repaints while things move.
      Skipped entirely for prefers-reduced-motion (the static map shows as is). */
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas');
+  if (!cv.getContext) return;
+  cv.className = 'atlas-fx';
+  cv.setAttribute('aria-hidden', 'true');
+  stage.appendChild(cv);
+  var ctx = cv.getContext('2d');
 
-  var defsEl = svgEl.querySelector('defs');
-  var lanesG = svgEl.querySelector('.atlas-lanes');
-  var fx = el('g', { 'class': 'atlas-fx', 'pointer-events': 'none', 'aria-hidden': 'true' });
-  lanesG.parentNode.insertBefore(fx, lanesG.nextSibling);
+  var VB = { x: 102, y: 4, w: 836, h: 494 };
+  var dpr = 1, k = 1, ox = 0, oy = 0;
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    if (!r.width) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    k = Math.min(r.width / VB.w, r.height / VB.h);
+    ox = (r.width - VB.w * k) / 2 - VB.x * k;
+    oy = (r.height - VB.h * k) / 2 - VB.y * k;
+  }
+  resize();
 
-  function hubCenter(id) {
+  // soft glow sprites (drawn once)
+  function sprite(stops) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 64;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(function (st) { gr.addColorStop(st[0], st[1]); });
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  var SP_HQ = sprite([[0, 'rgba(255,248,240,1)'], [0.22, 'rgba(255,190,140,0.95)'], [0.5, 'rgba(255,102,26,0.45)'], [1, 'rgba(255,81,2,0)']]);
+  var SP_CROSS = sprite([[0, 'rgba(240,248,255,1)'], [0.22, 'rgba(190,224,252,0.9)'], [0.5, 'rgba(106,168,224,0.4)'], [1, 'rgba(106,168,224,0)']]);
+
+  function hubPoint(id) {
     var g = id === 'hq' ? hqEl : svgEl.querySelector('.atlas-hub[data-region="' + id + '"]');
     var c = g && g.querySelector(id === 'hq' ? 'circle' : '.atlas-hub-core');
-    return c ? { x: c.getAttribute('cx'), y: c.getAttribute('cy'), g: g } : null;
-  }
-  function ripple(id, cross) {
-    var c = hubCenter(id);
-    if (!c) return;
-    var r = el('circle', { cx: c.x, cy: c.y, r: id === 'hq' ? 7 : 5, 'class': 'atlas-ripple' + (cross ? ' is-cross' : '') });
-    fx.appendChild(r);
-    setTimeout(function () { r.remove(); }, 1300);
+    return c ? { x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), g: g } : null;
   }
 
+  // sample every lane once (no per-frame geometry queries)
   var lanes = laneEls.map(function (lg) {
     var base = lg.querySelector('.atlas-lane-base');
+    var len = base.getTotalLength(), n = Math.max(40, Math.round(len / 2)), xs = new Float32Array(n), ys = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var pt = base.getPointAtLength(len * i / (n - 1));
+      xs[i] = pt.x; ys[i] = pt.y;
+    }
     return {
-      g: lg, base: base, d: base.getAttribute('d'), len: base.getTotalLength(),
-      from: lg.getAttribute('data-from'), to: lg.getAttribute('data-to'), tier: lg.getAttribute('data-tier'),
+      g: lg, len: len, n: n, xs: xs, ys: ys,
+      from: lg.getAttribute('data-from'), to: lg.getAttribute('data-to'), cross: lg.getAttribute('data-tier') === 'cross',
+      soft: lg.classList.contains('is-overview-soft'), focusOnly: lg.classList.contains('is-focus-only'),
       dur: parseFloat(lg.getAttribute('data-dur')) || 4.6, delay: parseFloat(lg.getAttribute('data-delay')) || 0
     };
   });
+  function at(ln, f, out) {
+    var p = f * (ln.n - 1), i = Math.min(ln.n - 2, Math.floor(p)), t = p - i;
+    out.x = ln.xs[i] + (ln.xs[i + 1] - ln.xs[i]) * t;
+    out.y = ln.ys[i] + (ln.ys[i + 1] - ln.ys[i]) * t;
+    return out;
+  }
+  var P = { x: 0, y: 0 };
 
-  // 1. Arcs draw themselves in from their origin; hubs light up as each arc arrives
-  var drawn = true;
+  var ripples = [];
+  function ripple(id, cross, now) {
+    var c = hubPoint(id);
+    if (c) ripples.push({ x: c.x, y: c.y, r: id === 'hq' ? 7 : 5, cross: cross, t0: now });
+  }
+
+  // 1. Arcs draw in from their origin the first time the map is seen; hubs light up on arrival
+  var intro = null, drawn = true;
   if ('IntersectionObserver' in window) {
     drawn = false;
     svgEl.classList.add('is-pre');
-    var order = lanes.slice().sort(function (a, b) {
-      if (a.tier !== b.tier) return a.tier === 'hq' ? -1 : 1;
+    var order = lanes.filter(function (ln) { return !ln.focusOnly; }).sort(function (a, b) {
+      if (a.cross !== b.cross) return a.cross ? 1 : -1;
       return a.len - b.len;
     });
     order.forEach(function (ln, i) {
-      var id = 'at-draw-' + i;
-      var m = el('mask', { id: id, maskUnits: 'userSpaceOnUse', x: '0', y: '-40', width: '1040', height: '580' });
-      ln.maskPath = el('path', {
-        d: ln.d, fill: 'none', stroke: '#fff', 'stroke-width': '10', 'stroke-linecap': 'round',
-        'stroke-dasharray': ln.len + ' ' + ln.len, 'stroke-dashoffset': ln.len
-      });
-      m.appendChild(ln.maskPath);
-      defsEl.appendChild(m);
-      ln.g.setAttribute('mask', 'url(#' + id + ')');
-      ln.drawDelay = (ln.tier === 'hq' ? i * 160 : 900 + i * 70) + 250;
+      ln.drawDelay = (ln.cross ? 900 + i * 70 : i * 160) + 250;
       ln.drawDur = Math.min(1400, 500 + ln.len * 2.4);
     });
-    var lit = {};
-    var lightHub = function (id) {
-      if (lit[id]) return;
-      lit[id] = true;
-      var c = hubCenter(id);
-      if (c) c.g.classList.add('is-lit');
-      ripple(id, false);
-    };
-    var playDraw = function () {
-      svgEl.classList.remove('is-pre');
-      svgEl.classList.add('is-drawing');
-      lightHub('hq');
-      var end = 0;
-      order.forEach(function (ln) {
-        setTimeout(function () {
-          ln.maskPath.style.transition = 'stroke-dashoffset ' + ln.drawDur + 'ms cubic-bezier(0.45, 0, 0.2, 1)';
-          ln.maskPath.setAttribute('stroke-dashoffset', '0');
-          setTimeout(function () { lightHub(ln.from); lightHub(ln.to); }, ln.drawDur - 80);
-        }, ln.drawDelay);
-        end = Math.max(end, ln.drawDelay + ln.drawDur);
-      });
-      setTimeout(function () {
-        order.forEach(function (ln) { ln.g.removeAttribute('mask'); ln.maskPath.parentNode.remove(); });
-        svgEl.classList.remove('is-drawing');
-        drawn = true;
-      }, end + 150);
-    };
-    var drawIo = new IntersectionObserver(function (entries) {
+    var introIo = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting && entries[0].intersectionRatio > 0.35) {
-        drawIo.disconnect();
-        playDraw();
+        introIo.disconnect();
+        svgEl.classList.remove('is-pre');
+        svgEl.classList.add('is-drawing');
+        intro = { t0: performance.now(), lit: {}, order: order };
+        startLoop();
       }
     }, { threshold: [0, 0.35, 0.6] });
-    drawIo.observe(svgEl);
+    introIo.observe(svgEl);
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function lightHub(id, now) {
+    if (intro.lit[id]) return;
+    intro.lit[id] = true;
+    var c = hubPoint(id);
+    if (c) c.g.classList.add('is-lit');
+    ripple(id, false, now);
+  }
+  function drawIntro(now) {
+    var el0 = now - intro.t0, done = true;
+    lightHub('hq', now);
+    intro.order.forEach(function (ln) {
+      var q = (el0 - ln.drawDelay) / ln.drawDur;
+      if (q < 1) done = false;
+      if (q <= 0) return;
+      q = ease(Math.min(1, q));
+      if (q >= 0.97) { lightHub(ln.from, now); lightHub(ln.to, now); }
+      var step = ln.cross ? 5.15 : 5, upto = q * ln.len;
+      ctx.globalAlpha = (ln.cross ? 0.46 : 0.94) * (ln.soft ? 0.56 : 1);
+      ctx.fillStyle = ln.cross ? '#8DBAE0' : '#FF7A3D';
+      ctx.beginPath();
+      for (var d = 0; d <= upto; d += step) {
+        at(ln, d / ln.len, P);
+        ctx.moveTo(P.x + (ln.cross ? 0.62 : 0.92), P.y);
+        ctx.arc(P.x, P.y, ln.cross ? 0.62 : 0.92, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      if (q < 1) { // bright leading head
+        at(ln, q, P);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.drawImage(ln.cross ? SP_CROSS : SP_HQ, P.x - 4, P.y - 4, 8, 8);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    });
+    ctx.globalAlpha = 1;
+    if (done && el0 > 400) {
+      intro = null;
+      svgEl.classList.remove('is-drawing'); // the SVG lanes fade in and take over from the canvas dots
+      drawn = true;
+    }
   }
 
   // 2. Comet shipments with a fading tail; the hub ripples when one lands
-  var TAIL = 14, SPAN = 1.15; // travel past the end so the tail clears the hub
-  var comets = lanes.map(function (ln) {
-    var g = el('g', { 'class': 'atlas-comet ' + (ln.tier === 'cross' ? 'is-cross' : 'is-hq') + (ln.g.classList.contains('is-overview-soft') ? ' is-soft' : '') });
-    var dots = [];
-    for (var k = 0; k < TAIL; k++) {
-      var c = el('circle', {
-        r: (k === 0 ? 1.9 : Math.max(0.45, 1.6 - k * 0.09)).toFixed(2),
-        opacity: (k === 0 ? 1 : (1 - k / TAIL) * 0.85).toFixed(2),
-        'class': k === 0 ? 'head' : 'tail',
-        visibility: 'hidden'
-      });
-      g.appendChild(c);
-      dots.push(c);
-    }
-    fx.appendChild(g);
-    return { ln: ln, g: g, dots: dots, prog: (ln.delay / ln.dur) % 1, last: -1 };
-  });
+  var TAIL = 14, SPAN = 1.15;
+  var comets = lanes.map(function (ln) { return { ln: ln, prog: (ln.delay / ln.dur) % 1, last: -1 }; });
 
   var onScreen = true, raf = 0, lastNow = 0;
   function frame(now) {
     raf = 0;
     var dt = Math.min(64, now - lastNow) / 1000;
     lastNow = now;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+
+    if (intro) drawIntro(now);
+
     var filtered = svgEl.classList.contains('is-filtered');
+    ctx.globalCompositeOperation = 'lighter';
     comets.forEach(function (cm) {
-      var lane = cm.ln.g;
-      var show = drawn && (filtered ? lane.classList.contains('is-active') : !lane.classList.contains('is-focus-only'));
-      cm.g.style.display = show ? '' : 'none';
-      cm.prog = (cm.prog + dt / cm.ln.dur) % 1;
+      var ln = cm.ln;
+      cm.prog = (cm.prog + dt / ln.dur) % 1;
+      var active = filtered && ln.g.classList.contains('is-active');
+      var show = drawn && (filtered ? active : !ln.focusOnly);
       if (!show) { cm.last = -1; return; }
       var p = cm.prog;
-      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN) ripple(cm.ln.to, cm.ln.tier === 'cross');
+      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN) ripple(ln.to, ln.cross && !active, now);
       cm.last = p;
+      var spr = (ln.cross && !active) ? SP_CROSS : SP_HQ;
+      var base = active ? 1 : ln.cross ? 0.7 : 1;
+      if (!filtered && ln.soft) base *= 0.45;
       var head = p * SPAN;
-      for (var k = 0; k < TAIL; k++) {
-        var f = head - k * 0.012, dot = cm.dots[k];
-        if (f < 0 || f > 1) { dot.setAttribute('visibility', 'hidden'); continue; }
-        var pt = cm.ln.base.getPointAtLength(cm.ln.len * f);
-        dot.setAttribute('visibility', 'visible');
-        dot.setAttribute('cx', pt.x.toFixed(1));
-        dot.setAttribute('cy', pt.y.toFixed(1));
+      for (var t = 0; t < TAIL; t++) {
+        var f = head - t * 0.012;
+        if (f < 0 || f > 1) continue;
+        at(ln, f, P);
+        var s = t === 0 ? 6.4 : Math.max(1.6, 5.2 - t * 0.3);
+        ctx.globalAlpha = base * (t === 0 ? 1 : (1 - t / TAIL) * 0.8);
+        ctx.drawImage(spr, P.x - s / 2, P.y - s / 2, s, s);
       }
     });
+
+    // HQ pulse (two rings, 3.8s period)
+    ctx.globalCompositeOperation = 'source-over';
+    var hqDim = filtered && !hqEl.classList.contains('is-active') && !hqEl.classList.contains('is-peer');
+    if (!hqDim) {
+      for (var r = 0; r < 2; r++) {
+        var ph = ((now / 3800) + r * 0.5) % 1, e = 1 - Math.pow(1 - ph, 3);
+        ctx.globalAlpha = 0.85 * (1 - ph);
+        ctx.strokeStyle = '#FF7530';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(825.4, 207.8, 11.5 * (0.65 + 2.35 * e), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // landing ripples
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      var rp = ripples[i], q = (now - rp.t0) / 1200;
+      if (q >= 1) { ripples.splice(i, 1); continue; }
+      var eq = 1 - Math.pow(1 - q, 3);
+      ctx.globalAlpha = 0.9 * (1 - q);
+      ctx.strokeStyle = rp.cross ? '#8DBAE0' : '#FF7A3D';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r * (0.6 + 2.2 * eq), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
     if (onScreen && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function startLoop() {
@@ -695,8 +785,10 @@
     raf = requestAnimationFrame(frame);
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; startLoop(); }).observe(svgEl);
+    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; startLoop(); }).observe(stage);
   }
   document.addEventListener('visibilitychange', startLoop);
+  var resizeT;
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(resize, 100); });
   startLoop();
 })();
