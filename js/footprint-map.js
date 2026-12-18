@@ -568,61 +568,21 @@
 
   syncVisualState();
 
-  /* ---- Map style switch: Glow (the SVG map) or Relief (a raised-relief picture of the world,
-     lined up with the same coordinates). The picture is one still image over the base map, so
-     switching only crossfades two still layers. Runs with reduced motion too (no fade then). ---- */
+  /* ---- Relief map: a raised-relief picture of the world, lined up with the same coordinates,
+     shown over the base map (which stays underneath only for its masks and clip paths). ---- */
   (function () {
     var base = stage.querySelector('.atlas-svg--base');
     if (!base) return;
-    var KEY = 'urms-map-style', photo = null, want = false, btns = {};
-
-    function loadPhoto(done) {
-      if (!photo) {
-        photo = new Image();
-        photo.className = 'atlas-photo';
-        photo.setAttribute('aria-hidden', 'true');
-        photo.alt = '';
-        photo.decoding = 'async';
-        photo.width = 1672;
-        photo.height = 988;
-        photo.src = 'img/footprint-photo.webp?v=1';
-        base.parentNode.insertBefore(photo, base.nextSibling);
-      }
-      if (photo.complete && photo.naturalWidth) done();
-      else photo.addEventListener('load', function () { done(); });
-    }
-
-    var sw = document.createElement('div');
-    sw.className = 'atlas-style-switch';
-    sw.setAttribute('role', 'group');
-    sw.setAttribute('aria-label', 'Map style');
-    [['glow', 'Glow'], ['relief', 'Relief']].forEach(function (o) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = o[1];
-      b.setAttribute('data-style', o[0]);
-      b.addEventListener('click', function () { setStyle(o[0], true); });
-      btns[o[0]] = b;
-      sw.appendChild(b);
-    });
-    stage.appendChild(sw);
-
-    function setStyle(st, save) {
-      want = st === 'relief';
-      btns.glow.setAttribute('aria-pressed', String(!want));
-      btns.relief.setAttribute('aria-pressed', String(want));
-      if (save) { try { localStorage.setItem(KEY, st); } catch (e) {} }
-      if (!want) { stage.classList.remove('is-relief'); return; }
-      loadPhoto(function () { if (want) stage.classList.add('is-relief'); });
-    }
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved !== 'glow') {
-      // opens on the relief picture: show it as soon as it arrives, without a fade from the glow map
-      loadPhoto(function () {});
-      stage.classList.add('is-relief');
-    }
-    setStyle(saved === 'glow' ? 'glow' : 'relief', false);
+    var photo = new Image();
+    photo.className = 'atlas-photo';
+    photo.setAttribute('aria-hidden', 'true');
+    photo.alt = '';
+    photo.decoding = 'async';
+    photo.width = 1672;
+    photo.height = 988;
+    photo.src = 'img/footprint-photo.webp?v=1';
+    base.parentNode.insertBefore(photo, base.nextSibling);
+    stage.classList.add('is-relief');
   })();
 
   /* ---- Motion on a canvas layer: routes draw in, then a heartbeat from Taipei every few
@@ -651,7 +611,7 @@
     stage.insertBefore(c, before || null);
     return c;
   }
-  var cv = mkCanvas('atlas-fx--top', stage.querySelector('.atlas-style-switch'));
+  var cv = mkCanvas('atlas-fx--top');
   if (!cv.getContext) return;
   var ctx = cv.getContext('2d');
   // a second canvas under the lanes and hubs for the light on the land
