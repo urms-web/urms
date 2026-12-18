@@ -2,7 +2,10 @@
    URMS — Interactive Multi-Origin Global Supply Network Atlas
    Dark-navy topographic terrain relief lit from within (soft blue land glow
    spilling into a darker sea, glowing coastline) & crisp national country
-   borders with URMS orange concentric beacons and dotted/streaming trade arcs.
+   borders with URMS orange concentric beacons and dotted trade arcs. Arcs draw
+   in from Taipei when the map first scrolls into view; shipments then travel
+   each arc as comets with a fading tail and ripple the hub they land on.
+   Map regions are driven only by the tabs (no hover/click on the map itself).
    ========================================================================== */
 (function () {
   'use strict';
@@ -143,8 +146,8 @@
     landRim.appendChild(el('feGaussianBlur', { stdDeviation: '2.2' }));
     defs.appendChild(landRim);
     var landLit = el('radialGradient', { id: 'at-land-lit', cx: '560', cy: '170', r: '520', gradientUnits: 'userSpaceOnUse' });
-    landLit.appendChild(el('stop', { offset: '0', 'stop-color': '#9FD0FF', 'stop-opacity': '0.20' }));
-    landLit.appendChild(el('stop', { offset: '0.6', 'stop-color': '#6FA8DE', 'stop-opacity': '0.07' }));
+    landLit.appendChild(el('stop', { offset: '0', 'stop-color': '#9FD0FF', 'stop-opacity': '0.14' }));
+    landLit.appendChild(el('stop', { offset: '0.6', 'stop-color': '#6FA8DE', 'stop-opacity': '0.05' }));
     landLit.appendChild(el('stop', { offset: '1', 'stop-color': '#6FA8DE', 'stop-opacity': '0' }));
     defs.appendChild(landLit);
 
@@ -182,12 +185,12 @@
 
     // Land glow spilling from every coast into the sea, then a tight bright rim
     gMap.appendChild(el('use', {
-      href: '#at-land-geo', fill: '#4E9BE0', 'fill-opacity': '0.38',
-      stroke: '#4E9BE0', 'stroke-width': '4', 'stroke-opacity': '0.3',
+      href: '#at-land-geo', fill: '#4E9BE0', 'fill-opacity': '0.26',
+      stroke: '#4E9BE0', 'stroke-width': '4', 'stroke-opacity': '0.2',
       filter: 'url(#at-land-halo)', 'pointer-events': 'none', 'aria-hidden': 'true'
     }));
     gMap.appendChild(el('use', {
-      href: '#at-land-geo', fill: 'none', stroke: '#8CC4F5', 'stroke-width': '2.4', 'stroke-opacity': '0.4',
+      href: '#at-land-geo', fill: 'none', stroke: '#8CC4F5', 'stroke-width': '2.4', 'stroke-opacity': '0.26',
       filter: 'url(#at-land-rim)', 'pointer-events': 'none', 'aria-hidden': 'true'
     }));
 
@@ -219,7 +222,7 @@
       'aria-hidden': 'true'
     }));
 
-    // Interactive landmass hit-zones clipped to exact Natural Earth coastlines
+    // Regional landmass highlight zones (driven by the tabs) clipped to exact Natural Earth coastlines
     var gZones = el('g', { 'class': 'atlas-zones', 'clip-path': 'url(#at-land-clip)' });
     DATA.regions.forEach(function (reg) {
       var pts = REGION_ZONES[reg.id];
@@ -228,9 +231,7 @@
         points: pts,
         'class': 'atlas-zone',
         'data-region': reg.id,
-        role: 'button',
-        tabindex: '-1',
-        'aria-label': reg.name + ': ' + reg.role
+        'aria-hidden': 'true'
       }));
     });
     gMap.appendChild(gZones);
@@ -313,22 +314,14 @@
         'class': cls,
         'data-from': ln.from,
         'data-to': ln.to,
-        'data-tier': ln.tier
+        'data-tier': ln.tier,
+        'data-dur': ln.dur,
+        'data-delay': ln.delay
       });
 
       // Soft warm glow underlay + crisp dotted/beaded arc
       lg.appendChild(el('path', { d: ln.d, 'class': 'atlas-lane-glow', filter: 'url(#at-glow)' }));
       lg.appendChild(el('path', { d: ln.d, 'class': 'atlas-lane-base' }));
-
-      // Curved luminous shipment light-streak pulse (smooth fade-in & fade-out along curve)
-      var stream = el('path', {
-        d: ln.d,
-        pathLength: '100',
-        'class': 'atlas-stream atlas-stream--' + ln.tier
-      });
-      stream.style.animationDuration = ln.dur + 's';
-      stream.style.animationDelay = '-' + ln.delay + 's';
-      lg.appendChild(stream);
 
       gLanes.appendChild(lg);
     });
@@ -340,12 +333,8 @@
       var isOrigin = reg.kind === 'origin';
       var hub = el('g', {
         'class': 'atlas-hub' + (isOrigin ? ' is-origin' : ''),
-        'data-region': reg.id,
-        tabindex: '0',
-        role: 'button',
-        'aria-label': reg.name + ': ' + reg.role
+        'data-region': reg.id
       });
-      hub.appendChild(el('circle', { cx: reg.x, cy: reg.y, r: '18', fill: 'transparent' }));
       hub.appendChild(el('circle', {
         cx: reg.x, cy: reg.y,
         r: isOrigin ? '20' : '15',
@@ -372,17 +361,13 @@
     // Layer 4: Taipei HQ Concentric Beacon & Crisp Cartographic Callout
     var gHq = el('g', {
       'class': 'atlas-hq',
-      'data-region': 'hq',
-      tabindex: '0',
-      role: 'button',
-      'aria-label': 'Taipei HQ: Global Headquarters & Taiwan Origin'
+      'data-region': 'hq'
     });
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '46', fill: 'url(#at-hq-halo)', 'pointer-events': 'none' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '11.5', 'class': 'atlas-pulse' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '11.5', 'class': 'atlas-pulse p2' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '12.6', 'class': 'atlas-hq-ring-outer', 'pointer-events': 'none' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '7.8', 'class': 'atlas-hq-ring', 'pointer-events': 'none' }));
-    gHq.appendChild(el('rect', { x: '808', y: '191', width: '106', height: '34', fill: 'transparent' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '4.4', fill: '#FF5102' }));
     gHq.appendChild(el('circle', { cx: '825.4', cy: '207.8', r: '2.3', fill: '#FFF6EE' }));
 
@@ -550,11 +535,6 @@
     renderIntel(activeId);
   }
 
-  function setLocked(id) {
-    lockedId = (lockedId === id && id !== 'all') ? 'all' : id;
-    syncVisualState();
-  }
-
   tabButtons.forEach(function (btn) {
     var id = btn.getAttribute('data-region-tab');
     btn.addEventListener('click', function () {
@@ -572,44 +552,151 @@
     });
   });
 
-  var interactiveNodes = Array.prototype.slice.call(svgEl.querySelectorAll('.atlas-zone, .atlas-hub, .atlas-hq'));
-  interactiveNodes.forEach(function (node) {
-    var id = node.getAttribute('data-region');
-    node.addEventListener('mouseenter', function () {
-      if (hoveredId !== id) {
-        hoveredId = id;
-        syncVisualState();
-      }
-    });
-    node.addEventListener('mouseleave', function (e) {
-      var next = e.relatedTarget;
-      if (next && next.closest && next.closest('[data-region="' + id + '"]')) {
-        return;
-      }
-      if (hoveredId === id) {
-        hoveredId = null;
-        syncVisualState();
-      }
-    });
-    node.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setLocked(id);
-    });
-    node.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setLocked(id);
-      }
-    });
-  });
-
-  svgEl.addEventListener('click', function () {
-    if (lockedId !== 'all') {
-      lockedId = 'all';
-      hoveredId = null;
-      syncVisualState();
-    }
-  });
-
   syncVisualState();
+
+  /* ---- Motion: arcs draw in, then comet shipments with landing ripples ----
+     Skipped entirely for prefers-reduced-motion (the static map shows as is). */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var defsEl = svgEl.querySelector('defs');
+  var lanesG = svgEl.querySelector('.atlas-lanes');
+  var fx = el('g', { 'class': 'atlas-fx', 'pointer-events': 'none', 'aria-hidden': 'true' });
+  lanesG.parentNode.insertBefore(fx, lanesG.nextSibling);
+
+  function hubCenter(id) {
+    var g = id === 'hq' ? hqEl : svgEl.querySelector('.atlas-hub[data-region="' + id + '"]');
+    var c = g && g.querySelector(id === 'hq' ? 'circle' : '.atlas-hub-core');
+    return c ? { x: c.getAttribute('cx'), y: c.getAttribute('cy'), g: g } : null;
+  }
+  function ripple(id, cross) {
+    var c = hubCenter(id);
+    if (!c) return;
+    var r = el('circle', { cx: c.x, cy: c.y, r: id === 'hq' ? 7 : 5, 'class': 'atlas-ripple' + (cross ? ' is-cross' : '') });
+    fx.appendChild(r);
+    setTimeout(function () { r.remove(); }, 1300);
+  }
+
+  var lanes = laneEls.map(function (lg) {
+    var base = lg.querySelector('.atlas-lane-base');
+    return {
+      g: lg, base: base, d: base.getAttribute('d'), len: base.getTotalLength(),
+      from: lg.getAttribute('data-from'), to: lg.getAttribute('data-to'), tier: lg.getAttribute('data-tier'),
+      dur: parseFloat(lg.getAttribute('data-dur')) || 4.6, delay: parseFloat(lg.getAttribute('data-delay')) || 0
+    };
+  });
+
+  // 1. Arcs draw themselves in from their origin; hubs light up as each arc arrives
+  var drawn = true;
+  if ('IntersectionObserver' in window) {
+    drawn = false;
+    svgEl.classList.add('is-pre');
+    var order = lanes.slice().sort(function (a, b) {
+      if (a.tier !== b.tier) return a.tier === 'hq' ? -1 : 1;
+      return a.len - b.len;
+    });
+    order.forEach(function (ln, i) {
+      var id = 'at-draw-' + i;
+      var m = el('mask', { id: id, maskUnits: 'userSpaceOnUse', x: '0', y: '-40', width: '1040', height: '580' });
+      ln.maskPath = el('path', {
+        d: ln.d, fill: 'none', stroke: '#fff', 'stroke-width': '10', 'stroke-linecap': 'round',
+        'stroke-dasharray': ln.len + ' ' + ln.len, 'stroke-dashoffset': ln.len
+      });
+      m.appendChild(ln.maskPath);
+      defsEl.appendChild(m);
+      ln.g.setAttribute('mask', 'url(#' + id + ')');
+      ln.drawDelay = (ln.tier === 'hq' ? i * 160 : 900 + i * 70) + 250;
+      ln.drawDur = Math.min(1400, 500 + ln.len * 2.4);
+    });
+    var lit = {};
+    var lightHub = function (id) {
+      if (lit[id]) return;
+      lit[id] = true;
+      var c = hubCenter(id);
+      if (c) c.g.classList.add('is-lit');
+      ripple(id, false);
+    };
+    var playDraw = function () {
+      svgEl.classList.remove('is-pre');
+      svgEl.classList.add('is-drawing');
+      lightHub('hq');
+      var end = 0;
+      order.forEach(function (ln) {
+        setTimeout(function () {
+          ln.maskPath.style.transition = 'stroke-dashoffset ' + ln.drawDur + 'ms cubic-bezier(0.45, 0, 0.2, 1)';
+          ln.maskPath.setAttribute('stroke-dashoffset', '0');
+          setTimeout(function () { lightHub(ln.from); lightHub(ln.to); }, ln.drawDur - 80);
+        }, ln.drawDelay);
+        end = Math.max(end, ln.drawDelay + ln.drawDur);
+      });
+      setTimeout(function () {
+        order.forEach(function (ln) { ln.g.removeAttribute('mask'); ln.maskPath.parentNode.remove(); });
+        svgEl.classList.remove('is-drawing');
+        drawn = true;
+      }, end + 150);
+    };
+    var drawIo = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && entries[0].intersectionRatio > 0.35) {
+        drawIo.disconnect();
+        playDraw();
+      }
+    }, { threshold: [0, 0.35, 0.6] });
+    drawIo.observe(svgEl);
+  }
+
+  // 2. Comet shipments with a fading tail; the hub ripples when one lands
+  var TAIL = 14, SPAN = 1.15; // travel past the end so the tail clears the hub
+  var comets = lanes.map(function (ln) {
+    var g = el('g', { 'class': 'atlas-comet ' + (ln.tier === 'cross' ? 'is-cross' : 'is-hq') + (ln.g.classList.contains('is-overview-soft') ? ' is-soft' : '') });
+    var dots = [];
+    for (var k = 0; k < TAIL; k++) {
+      var c = el('circle', {
+        r: (k === 0 ? 1.9 : Math.max(0.45, 1.6 - k * 0.09)).toFixed(2),
+        opacity: (k === 0 ? 1 : (1 - k / TAIL) * 0.85).toFixed(2),
+        'class': k === 0 ? 'head' : 'tail',
+        visibility: 'hidden'
+      });
+      g.appendChild(c);
+      dots.push(c);
+    }
+    fx.appendChild(g);
+    return { ln: ln, g: g, dots: dots, prog: (ln.delay / ln.dur) % 1, last: -1 };
+  });
+
+  var onScreen = true, raf = 0, lastNow = 0;
+  function frame(now) {
+    raf = 0;
+    var dt = Math.min(64, now - lastNow) / 1000;
+    lastNow = now;
+    var filtered = svgEl.classList.contains('is-filtered');
+    comets.forEach(function (cm) {
+      var lane = cm.ln.g;
+      var show = drawn && (filtered ? lane.classList.contains('is-active') : !lane.classList.contains('is-focus-only'));
+      cm.g.style.display = show ? '' : 'none';
+      cm.prog = (cm.prog + dt / cm.ln.dur) % 1;
+      if (!show) { cm.last = -1; return; }
+      var p = cm.prog;
+      if (cm.last >= 0 && cm.last < 1 / SPAN && p >= 1 / SPAN) ripple(cm.ln.to, cm.ln.tier === 'cross');
+      cm.last = p;
+      var head = p * SPAN;
+      for (var k = 0; k < TAIL; k++) {
+        var f = head - k * 0.012, dot = cm.dots[k];
+        if (f < 0 || f > 1) { dot.setAttribute('visibility', 'hidden'); continue; }
+        var pt = cm.ln.base.getPointAtLength(cm.ln.len * f);
+        dot.setAttribute('visibility', 'visible');
+        dot.setAttribute('cx', pt.x.toFixed(1));
+        dot.setAttribute('cy', pt.y.toFixed(1));
+      }
+    });
+    if (onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function startLoop() {
+    if (raf || !onScreen || document.hidden) return;
+    lastNow = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; startLoop(); }).observe(svgEl);
+  }
+  document.addEventListener('visibilitychange', startLoop);
+  startLoop();
 })();
