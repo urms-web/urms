@@ -2991,7 +2991,7 @@ a.industry-tag:hover::after, a.industry-tag:focus-visible::after { width: 1em; m
   width: 100%;
   height: 100%;
   object-fit: fill;
-  filter: brightness(1.3);
+  filter: brightness(1.17);
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5.5%, #000 94.5%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6.5%, #000 92.5%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -3020,44 +3020,44 @@ a.industry-tag:hover::after, a.industry-tag:focus-visible::after { width: 1em; m
 /* Image guard (see js/site.js): no drag-out or long-press save on pictures */
 img, svg, canvas, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
 
-/* Contact header: gold relief world map on dark slate (2026-12-18, picture updated same day).
-   The whole map sits to the right of the title, lined up with the page container, its edges
-   feathered into a matching slate background so it is never cropped and never runs behind the words. */
+/* Contact header: natural-colour relief world map on deep navy (2026-12-18, Hank's world_map-about-us picture).
+   The picture carries its own plain navy margin (Antarctica blended out), so the whole map sits to the right
+   of the title, lined up with the page container, its edges feathered into a matching navy background. */
 .page-hero--map {
-  --map-w: min(64vw, 860px);
+  --map-w: min(66vw, 940px);
   background:
-    radial-gradient(ellipse 34% 62% at 70% 12%, rgba(74, 72, 66, 0.35) 0%, rgba(74, 72, 66, 0) 100%),
-    linear-gradient(90deg, #0c0f13 0%, #12161a 46%, #16191c 100%);
+    radial-gradient(ellipse 36% 60% at 70% 40%, rgba(16, 40, 66, 0.55) 0%, rgba(16, 40, 66, 0) 100%),
+    linear-gradient(90deg, #020b18 0%, #031327 50%, #041529 100%);
 }
 .page-hero--map .img-wrap { background: transparent; }
 .page-hero--map .site-img,
 .page-hero--map .img-wrap:hover .site-img {
   position: absolute;
   right: calc(max(var(--side), (100% - var(--max)) / 2) - 24px);
-  top: calc((100% + var(--nav-h) - var(--map-w) * 0.5628) / 2);
+  top: calc((100% + var(--nav-h) - var(--map-w) * 0.5318) / 2);
   width: var(--map-w);
   max-width: none;
   height: auto;
   object-fit: contain;
   transform: none;
-  filter: contrast(1.04) brightness(1.05);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 13%, #000 84%, transparent 100%);
+  filter: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 10%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 13%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 10%, #000 90%, transparent 100%);
           mask-composite: intersect;
 }
-.page-hero--map .img-wrap::after { background: linear-gradient(180deg, rgba(10, 13, 18, 0.35) 0, rgba(10, 13, 18, 0) 120px); }
+.page-hero--map .img-wrap::after { background: linear-gradient(180deg, rgba(2, 11, 24, 0.35) 0, rgba(2, 11, 24, 0) 120px); }
 /* Phones and small tablets: the map sits between the menu bar and the title */
 @media (max-width: 768px) {
   .page-hero--map {
-    --map-w: min(100%, 400px);
+    --map-w: min(106%, 430px);
     background:
-      radial-gradient(ellipse 70% 34% at 60% 20%, rgba(74, 72, 66, 0.45) 0%, rgba(74, 72, 66, 0) 100%),
-      linear-gradient(180deg, #13171b 0%, #101418 58%, #0c0f13 100%);
+      radial-gradient(ellipse 70% 34% at 55% 30%, rgba(16, 40, 66, 0.5) 0%, rgba(16, 40, 66, 0) 100%),
+      linear-gradient(180deg, #031327 0%, #031225 58%, #020b18 100%);
   }
   .page-hero--map .site-img,
   .page-hero--map .img-wrap:hover .site-img {
-    top: calc(var(--nav-h) + 4px);
-    right: clamp(0px, calc(100% - 400px), var(--side));
+    top: calc(var(--nav-h) - 2px);
+    right: min(var(--side), (100% - var(--map-w)) / 2);
   }
 }
