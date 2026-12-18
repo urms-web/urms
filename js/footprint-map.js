@@ -855,20 +855,21 @@
     }
   }
 
-  // 2. Shipments. Taipei's leave together on each heartbeat; the other routes run on a loop.
+  // 2. Shipments. Taipei's leave together on each heartbeat; the other routes run on a loop,
+  // except in a selected region, where every route shown leaves on the heartbeat too.
   var SPAN = 1.15, SPEED = 150, BEAT_MS = 6800, hqFlash = -1e9;
   var comets = lanes.map(function (ln) {
     return { ln: ln, beat: !ln.cross, prog: (ln.delay / ln.dur) % 1, last: -1, t0: -1e9, T: Math.max(1.1, ln.len / SPEED), lag: 0 };
   });
   comets.forEach(function (cm) {
-    if (!cm.beat || !cm.ln.edgeIn) return;
+    if (!cm.ln.edgeIn) return;
     // the second half of a Pacific crossing leaves when the first half reaches the edge
     comets.forEach(function (o) { if (o !== cm && o.ln.from === cm.ln.from && o.ln.to === cm.ln.to && o.ln.edgeOut) cm.lag = o.T; });
   });
   function fireBeat(now) {
     waveT0 = now;
     hqFlash = now;
-    comets.forEach(function (cm) { if (cm.beat) cm.t0 = now + cm.lag * 1000; });
+    comets.forEach(function (cm) { cm.t0 = now + cm.lag * 1000; });
   }
 
   var onScreen = true, raf = 0, lastNow = 0;
@@ -892,7 +893,9 @@
       var cross = ln.cross && !active;
       var base = active ? 1 : ln.cross ? 0.7 : 1;
       if (!filtered && ln.soft) base *= 0.45;
-      if (cm.beat) {
+      var onBeat = cm.beat || active;
+      if (onBeat !== cm.onBeat) { cm.onBeat = onBeat; cm.last = -1; } // no stray ripple when the mode flips
+      if (onBeat) {
         var f = (now - cm.t0) / (cm.T * 1000);
         if (f < 0 || f > 1.2) return;
         if (cm.last >= 0 && cm.last < 1 && f >= 1 && !ln.edgeOut && show) ripple(ln.to, false, now);
