@@ -1533,3 +1533,35 @@
     if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeDrawer();
   });
 })();
+
+/* ---- Image guard: no right-click menu or drag-to-save on pictures ------
+   Stops casual saving of photos, logos, the map and background photos.
+   Text, links and form fields keep their normal menu so visitors can still
+   copy emails, phone numbers and grade names. (Screenshots still work.) */
+(function () {
+  'use strict';
+  var MEDIA = 'img, picture, svg, canvas, video';
+  var isText = function (el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+    }
+    return false;
+  };
+  var allowMenu = function (el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.closest(MEDIA)) return false;
+    if (el.isContentEditable || el.closest('input, textarea, select')) return true;
+    var link = el.closest('a[href]');
+    if (link) return !link.querySelector(MEDIA);
+    if (window.getSelection && String(window.getSelection())) return true;
+    return isText(el);
+  };
+  document.addEventListener('contextmenu', function (e) {
+    if (!allowMenu(e.target)) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (t && t.nodeType === 1 && (t.closest(MEDIA) || (t.matches('a') && t.querySelector(MEDIA)))) e.preventDefault();
+  });
+  document.querySelectorAll('img').forEach(function (img) { img.setAttribute('draggable', 'false'); });
+})();
