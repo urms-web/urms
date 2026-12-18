@@ -615,7 +615,7 @@
     photo.decoding = 'async';
     photo.width = 1672;
     photo.height = 988;
-    photo.src = 'img/footprint-photo.webp?v=1';
+    photo.src = 'img/footprint-photo.webp?v=2';
     base.parentNode.insertBefore(photo, base.nextSibling);
     stage.classList.add('is-relief');
   })();
