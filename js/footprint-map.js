@@ -615,7 +615,7 @@
     photo.decoding = 'async';
     photo.width = 1672;
     photo.height = 988;
-    photo.src = 'img/footprint-photo.webp?v=2';
+    photo.src = 'img/footprint-photo.webp?v=3';
     base.parentNode.insertBefore(photo, base.nextSibling);
     stage.classList.add('is-relief');
   })();
@@ -830,16 +830,6 @@
       if (q <= 0) return;
       q = ease(Math.min(1, q));
       if (q >= 0.97) { if (!ln.edgeIn) lightHub(ln.from, now); if (!ln.edgeOut) lightHub(ln.to, now); }
-      var step = ln.cross ? 5.15 : 5, upto = q * ln.len, rd = ln.cross ? 0.62 : 0.92;
-      ctx.globalAlpha = (ln.cross ? 0.46 : 0.94) * (ln.soft ? 0.56 : 1);
-      ctx.fillStyle = ln.cross ? '#8DBAE0' : '#FF7A3D';
-      ctx.beginPath();
-      for (var d = 0; d <= upto; d += step) {
-        at(ln, d / ln.len, P);
-        ctx.moveTo(P.x + rd, P.y);
-        ctx.arc(P.x, P.y, rd, 0, Math.PI * 2);
-      }
-      ctx.fill();
       if (q < 1) { // bright leading line
         ctx.globalCompositeOperation = 'lighter';
         drawStreak(ln, q, ln.cross, 1, 0.7);
