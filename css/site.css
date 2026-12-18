@@ -3019,3 +3019,53 @@ a.industry-tag:hover::after, a.industry-tag:focus-visible::after { width: 1em; m
 
 /* Image guard (see js/site.js): no drag-out or long-press save on pictures */
 img, svg, canvas, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
+
+/* Contact header: gold relief world map on dark slate (2026-12-18).
+   Keeps the gold (no desaturating filter), shades only the top and the text side,
+   and on very wide screens caps the picture at 1580px, centred, so the map is never cropped
+   (left/right instead of a transform, which the header-settle animation would override). */
+.page-hero--map {
+  background:
+    radial-gradient(ellipse 42% 95% at 100% 0%, #2d3135 0%, transparent 68%),
+    linear-gradient(90deg, #0a0d12 0%, #0d1117 44%, #181c22 100%);
+}
+.page-hero--map .img-wrap { background: transparent; }
+.page-hero--map .site-img,
+.page-hero--map .img-wrap:hover .site-img {
+  filter: contrast(1.04) brightness(1.04);
+  object-position: right 44%;
+}
+.page-hero--map .img-wrap::after {
+  background:
+    linear-gradient(180deg, rgba(10, 13, 18, 0.42) 0%, rgba(10, 13, 18, 0) 24%),
+    linear-gradient(90deg, rgba(10, 13, 18, 0.50) 0%, rgba(10, 13, 18, 0.22) 30%, rgba(10, 13, 18, 0) 50%);
+}
+@media (min-width: 1580px) {
+  .page-hero--map .img-wrap {
+    left: calc((100% - 1580px) / 2);
+    right: calc((100% - 1580px) / 2);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  }
+}
+/* Phones and small tablets: the whole map sits between the menu bar and the title,
+   edges fading into the slate, so no continent runs behind the words */
+@media (max-width: 768px) {
+  .page-hero--map { background: linear-gradient(180deg, #161b22 0%, #12161d 58%, #0c0f15 100%); }
+  .page-hero--map .site-img,
+  .page-hero--map .img-wrap:hover .site-img {
+    position: absolute;
+    top: 44px;
+    right: -4.5%;
+    left: auto;
+    width: min(176%, 860px);
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
+  }
+  .page-hero--map .img-wrap::after {
+    background: linear-gradient(180deg, rgba(12, 15, 21, 0.34) 0%, rgba(12, 15, 21, 0) 22%, rgba(12, 15, 21, 0) 62%, rgba(12, 15, 21, 0.45) 84%, rgba(12, 15, 21, 0.72) 100%);
+  }
+}
