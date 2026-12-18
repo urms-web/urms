@@ -1541,6 +1541,21 @@ a.view-more:hover .arr, a.view-more:focus-visible .arr { transform: translateX(6
   .atlas-stream { animation: none; opacity: 0; }
 }
 
+/* 3D globe (js/footprint-map.js draws it on a canvas inside .atlas-stage) */
+.atlas-stage.is-globe {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+}
+.atlas-globe { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.atlas-globe.is-dragging { cursor: grabbing; }
+.atlas-globe.is-pointing { cursor: pointer; }
+.atlas-globe-hint {
+  position: absolute; right: 0; top: 8px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(164, 198, 226, 0.6); pointer-events: none;
+}
+@media (max-width: 767px) { .atlas-globe-hint { display: none; } }
+
 @media (max-width: 1180px) {
   .split.split-map { grid-template-columns: minmax(0, 1.75fr) minmax(0, 3.25fr); }
   .atlas-intel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
