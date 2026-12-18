@@ -236,6 +236,34 @@
       'aria-hidden': 'true'
     }));
 
+    // Selected region glows: its land lit with a soft halo spilling past the coast and a bright
+    // coastline. One small blur per region (filter area = the region's box), shown only when selected.
+    var gGlow = el('g', { 'class': 'atlas-zone-glows', 'aria-hidden': 'true' });
+    DATA.regions.forEach(function (reg) {
+      var pts = REGION_ZONES[reg.id];
+      if (!pts) return;
+      var xs = [], ys = [];
+      pts.split(' ').forEach(function (pr) { var q = pr.split(','); xs.push(+q[0]); ys.push(+q[1]); });
+      var x0 = Math.max(60, Math.min.apply(null, xs) - 14), y0 = Math.max(4, Math.min.apply(null, ys) - 14);
+      var x1 = Math.min(964, Math.max.apply(null, xs) + 14), y1 = Math.min(498, Math.max.apply(null, ys) + 14);
+      // the region's outline, feathered where it cuts across land (so no hard straight edges)
+      var soft = el('filter', { id: 'at-zone-soft-' + reg.id, filterUnits: 'userSpaceOnUse', x: x0.toFixed(1), y: y0.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - y0).toFixed(1) });
+      soft.appendChild(el('feGaussianBlur', { stdDeviation: '5' }));
+      defs.appendChild(soft);
+      var mask = el('mask', { id: 'at-zone-mask-' + reg.id, maskUnits: 'userSpaceOnUse', x: x0.toFixed(1), y: y0.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - y0).toFixed(1) });
+      mask.appendChild(el('polygon', { points: pts, fill: '#fff', filter: 'url(#at-zone-soft-' + reg.id + ')' }));
+      defs.appendChild(mask);
+      var f = el('filter', { id: 'at-zone-blur-' + reg.id, filterUnits: 'userSpaceOnUse', x: x0.toFixed(1), y: y0.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - y0).toFixed(1) });
+      f.appendChild(el('feGaussianBlur', { stdDeviation: '4.5' }));
+      defs.appendChild(f);
+      var g = el('g', { 'class': 'atlas-zone-glow', 'data-region': reg.id });
+      var halo = el('g', { 'class': 'atlas-zone-halo', filter: 'url(#at-zone-blur-' + reg.id + ')' });
+      halo.appendChild(el('use', { href: '#at-land-geo', mask: 'url(#at-zone-mask-' + reg.id + ')' }));
+      g.appendChild(halo);
+      g.appendChild(el('use', { href: '#at-land-geo', 'class': 'atlas-zone-coast', mask: 'url(#at-zone-mask-' + reg.id + ')' }));
+      gGlow.appendChild(g);
+    });
+
     // Regional landmass highlight zones (driven by the tabs) clipped to exact Natural Earth coastlines
     var gZones = el('g', { 'class': 'atlas-zones', 'clip-path': 'url(#at-land-clip)' });
     DATA.regions.forEach(function (reg) {
@@ -243,11 +271,13 @@
       if (!pts) return;
       gZones.appendChild(el('polygon', {
         points: pts,
+        filter: 'url(#at-zone-soft-' + reg.id + ')',
         'class': 'atlas-zone',
         'data-region': reg.id,
         'aria-hidden': 'true'
       }));
     });
+    gMap.appendChild(gGlow);
     gMap.appendChild(gZones);
 
     // Crisp fine Natural Earth 1:50m national country borders + vector coastline outline
@@ -470,6 +500,7 @@
   }
 
   var zoneEls = Array.prototype.slice.call(svgEl.querySelectorAll('.atlas-zone'));
+  var zoneGlowEls = Array.prototype.slice.call(svgEl.querySelectorAll('.atlas-zone-glow'));
   var taiwanEl = svgEl.querySelector('.atlas-taiwan');
   var regionNetEls = Array.prototype.slice.call(svgEl.querySelectorAll('.atlas-region-net'));
   var laneEls = Array.prototype.slice.call(svgEl.querySelectorAll('.atlas-lane'));
@@ -504,6 +535,10 @@
         connectedRegions[from] = true;
         connectedRegions[to] = true;
       }
+    });
+
+    zoneGlowEls.forEach(function (g) {
+      g.classList.toggle('is-active', hasFocus && g.getAttribute('data-region') === activeId);
     });
 
     zoneEls.forEach(function (zone) {
