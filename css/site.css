@@ -3121,9 +3121,12 @@ img, svg, canvas, video { -webkit-user-drag: none; user-drag: none; -webkit-touc
   .quote-box.quote-box--editorial .ql-2 { text-align: right; }
 }
 
-/* 2026-12-21: Services - no orange rule under the service titles; the orange dash beside each key point
-   is as long as the eyebrow line (56px), with the same 14px gap before the text */
+/* 2026-12-21: Services - no orange rule under the service titles; each key point starts with an orange
+   arrow (the existing 18px dash as the shaft, plus a CSS arrowhead) */
 .service-detail--framed .orange-rule { display: none; }
 .service-detail--framed .section-title { margin-bottom: 30px; }
-.service-detail--framed .key-points li { padding-left: 70px; }
-.service-detail--framed .key-points li::before { width: 56px; }
+.service-detail--framed .key-points li { padding-left: 40px; }
+.service-detail--framed .key-points li::after {
+  content: ''; position: absolute; left: 11px; top: 22px; width: 8px; height: 8px;
+  border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); transform: rotate(45deg);
+}
