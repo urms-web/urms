@@ -3109,3 +3109,9 @@ img, svg, canvas, video { -webkit-user-drag: none; user-drag: none; -webkit-touc
 
 /* 2026-12-18: no route lines on the home map; only the moving comet lines show */
 .atlas-lanes { visibility: hidden; }
+
+/* Home slide 4 (waterfront plant): wide photo, plant sits right of the headline; on phones centre on the plant */
+.hero-slide .hero4-img { object-position: 30% center; }
+@media (max-width: 768px) {
+  .hero-slide .hero4-img { object-position: 64% center; }
+}
