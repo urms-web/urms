@@ -704,41 +704,45 @@
     if (c) ripples.push({ x: c.x, y: c.y, r: id === 'hq' ? 7 : 5, cross: cross, t0: now });
   }
 
-  // A shipment as a short line: faint at the tail, bright at the head; it grows out of the
-  // origin hub and sinks into the destination hub.
+  // A shipment is a thread of light: it draws itself from the origin hub to the destination,
+  // holds for a moment as a glowing connection, then fades. Calm, like a link being made.
   var SC = { hq: ['255,122,61', '255,196,160'], cross: ['141,186,224', '214,234,252'] };
-  // Shipments are long soft trails of light (not short darts): the trail runs about
-  // two-thirds of the route and drains into the hub when it arrives.
-  function spanOf(ln, cross, scale) {
-    return Math.min(260, Math.max(80, ln.len * 0.65)) * (cross ? 0.8 : 1) * (scale || 1) / ln.len;
+  function spanOf() { return 0.6; } // how long the finished thread stays, as a share of its draw time
+  function sine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, t))); }
+  var Q = { x: 0, y: 0 };
+  function orb(x, y, c, a, r) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2);
+    g.addColorStop(0, 'rgba(' + c[1] + ',' + (0.95 * a) + ')');
+    g.addColorStop(0.25, 'rgba(' + c[0] + ',' + (0.55 * a) + ')');
+    g.addColorStop(1, 'rgba(' + c[0] + ',0)');
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill();
   }
-  function drawStreak(ln, head, cross, base, scale) {
-    var span = spanOf(ln, cross, scale);
-    var hf = Math.min(1, head), tf = Math.max(0, head - span);
-    if (hf <= tf) return;
-    var a = base * (head > 1 ? Math.max(0, 1 - (head - 1) / span) : 1);
-    if (a <= 0.01) return;
-    at(ln, tf, SA); at(ln, hf, SB);
-    if (Math.abs(SB.x - SA.x) + Math.abs(SB.y - SA.y) < 0.3) return;
-    var c = cross ? SC.cross : SC.hq, gr = ctx.createLinearGradient(SA.x, SA.y, SB.x, SB.y);
-    gr.addColorStop(0, 'rgba(' + c[0] + ',0)');
-    gr.addColorStop(0.5, 'rgba(' + c[0] + ',0.2)');
-    gr.addColorStop(0.85, 'rgba(' + c[0] + ',0.6)');
-    gr.addColorStop(1, 'rgba(' + c[1] + ',0.95)');
-    var n1 = ln.n - 1, i1 = Math.floor(hf * n1);
-    ctx.beginPath();
-    ctx.moveTo(SA.x, SA.y);
-    for (var i = Math.ceil(tf * n1); i <= i1; i++) ctx.lineTo(ln.xs[i], ln.ys[i]);
+  // the thread from the origin to f, brighter towards its tip, with a soft glow under it
+  function thread(ln, f, c, a) {
+    if (f < 0.003) return;
+    var n1 = ln.n - 1;
+    at(ln, 0, SA); at(ln, f, SB);
+    var gr = ctx.createLinearGradient(SA.x, SA.y, SB.x, SB.y);
+    gr.addColorStop(0, 'rgba(' + c[0] + ',' + (0.3 * a) + ')');
+    gr.addColorStop(1, 'rgba(' + c[0] + ',' + a + ')');
+    ctx.beginPath(); ctx.moveTo(ln.xs[0], ln.ys[0]);
+    for (var i = 1; i <= Math.floor(f * n1); i++) ctx.lineTo(ln.xs[i], ln.ys[i]);
     ctx.lineTo(SB.x, SB.y);
-    ctx.strokeStyle = gr;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.globalAlpha = a * 0.32;
-    ctx.lineWidth = Math.max(3.8, 2.6 / k);
-    ctx.stroke();
-    ctx.globalAlpha = a;
-    ctx.lineWidth = Math.max(1.6, 1.1 / k);
-    ctx.stroke();
+    ctx.strokeStyle = gr; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.globalAlpha = 0.24; ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.globalAlpha = 1; ctx.lineWidth = 1.05; ctx.stroke();
+  }
+  // head runs 0..1 while the thread draws, then 1..1.6 while it holds and fades
+  function drawStreak(ln, head, cross, base) {
+    var c = cross ? SC.cross : SC.hq;
+    var hold = head > 1 ? (head - 1) / spanOf() : 0;
+    var a = base * Math.min(1, head / 0.06) * (hold < 0.4 ? 1 : Math.max(0, 1 - (hold - 0.4) / 0.6));
+    if (a <= 0.01) return;
+    var f = sine(Math.min(1, head));
+    thread(ln, f, c, Math.min(1, a));
+    if (head < 1) { at(ln, f, Q); orb(Q.x, Q.y, c, a, 1.3); }
   }
 
   // Heartbeat light: a ring from Taipei sweeping over the land (masked to the coastline)
@@ -838,7 +842,7 @@
       if (q >= 0.97) { if (!ln.edgeIn) lightHub(ln.from, now); if (!ln.edgeOut) lightHub(ln.to, now); }
       if (q < 1) { // bright leading line
         ctx.globalCompositeOperation = 'lighter';
-        drawStreak(ln, q, ln.cross, 1, 0.7);
+        drawStreak(ln, Math.min(q, 0.999), ln.cross, 1);
         ctx.globalCompositeOperation = 'source-over';
       }
     });
@@ -853,7 +857,7 @@
 
   // 2. Shipments. Taipei's leave together on each heartbeat; the other routes run on a loop,
   // except in a selected region, where every route shown leaves on the heartbeat too.
-  var SPAN = 1.15, SPEED = 150, BEAT_MS = 6800, hqFlash = -1e9;
+  var SPAN = 1.15, SPEED = 85, BEAT_MS = 6800, hqFlash = -1e9;
   var comets = lanes.map(function (ln) {
     return { ln: ln, beat: !ln.cross, prog: (ln.delay / ln.dur) % 1, last: -1, t0: -1e9, T: Math.max(1.1, ln.len / SPEED), lag: 0 };
   });
@@ -862,6 +866,16 @@
     // the second half of a Pacific crossing leaves when the first half reaches the edge
     comets.forEach(function (o) { if (o !== cm && o.ln.from === cm.ln.from && o.ln.to === cm.ln.to && o.ln.edgeOut) cm.lag = o.T; });
   });
+  // threads draw, hold and fade inside one heartbeat, so the next beat never cuts one off
+  (function () {
+    var LIM = (BEAT_MS - 400) / 1000, K = 1 + spanOf();
+    comets.forEach(function (cm) { if (cm.beat && !cm.ln.edgeIn) cm.T = Math.max(1.2, Math.min(cm.T, LIM / K)); });
+    comets.forEach(function (cm) {
+      if (!cm.beat || !cm.ln.edgeIn) return;
+      comets.forEach(function (o) { if (o !== cm && o.ln.from === cm.ln.from && o.ln.to === cm.ln.to && o.ln.edgeOut) cm.lag = o.T; });
+      cm.T = Math.max(0.8, Math.min(cm.T, (LIM - cm.lag) / K));
+    });
+  })();
   function fireBeat(now) {
     waveT0 = now;
     hqFlash = now;
@@ -909,14 +923,14 @@
       if (onBeat !== cm.onBeat) { cm.onBeat = onBeat; cm.last = -1; } // no stray ripple when the mode flips
       if (onBeat) {
         var f = (now - cm.t0) / (cm.T * 1000);
-        if (f < 0 || f > 1 + spanOf(ln, cross)) return;
+        if (f < 0 || f > 1 + spanOf()) return;
         if (cm.last >= 0 && cm.last < 1 && f >= 1 && !ln.edgeOut && show) ripple(ln.to, false, now);
         cm.last = f;
         if (show) drawStreak(ln, f, cross, base);
         return;
       }
-      var S = 1 + spanOf(ln, cross); // run on until the whole trail has drained into the hub
-      cm.prog = (cm.prog + dt / (ln.dur * S / SPAN)) % 1;
+      var S = 1 + spanOf(); // run on until the thread has faded
+      cm.prog = (cm.prog + dt / (ln.dur * 1.7 * S / SPAN)) % 1;
       if (!show) { cm.last = -1; return; }
       var p = cm.prog;
       if (cm.last >= 0 && cm.last < 1 / S && p >= 1 / S && !ln.edgeOut) ripple(ln.to, cross, now);
@@ -946,7 +960,7 @@
       var rp = ripples[i], q = (now - rp.t0) / 1200;
       if (q >= 1) { ripples.splice(i, 1); continue; }
       var eq = 1 - Math.pow(1 - q, 3);
-      ctx.globalAlpha = 0.9 * (1 - q);
+      ctx.globalAlpha = 0.45 * (1 - q);
       ctx.strokeStyle = rp.cross ? '#8DBAE0' : '#FF7A3D';
       ctx.lineWidth = 1.1;
       ctx.beginPath();
