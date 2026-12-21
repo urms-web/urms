@@ -3115,3 +3115,8 @@ img, svg, canvas, video { -webkit-user-drag: none; user-drag: none; -webkit-touc
 @media (max-width: 768px) {
   .hero-slide .hero4-img { object-position: 64% center; }
 }
+
+/* 2026-12-21: Services slogan boxes - second line ends at the right edge on desktop */
+@media (min-width: 960px) {
+  .quote-box.quote-box--editorial .ql-2 { text-align: right; }
+}
