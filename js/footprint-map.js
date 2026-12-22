@@ -214,16 +214,6 @@
       href: '#at-land-geo',
       fill: 'url(#at-land)'
     }));
-    gLand.appendChild(el('image', {
-      href: 'img/footprint-relief.webp?v=3',
-      x: '102',
-      y: '4',
-      width: '836',
-      height: '494',
-      preserveAspectRatio: 'none',
-      'clip-path': 'url(#at-land-clip)',
-      'class': 'atlas-relief'
-    }));
     gLand.appendChild(el('rect', { x: '60', y: '4', width: '904', height: '494', fill: 'url(#at-land-lit)', 'clip-path': 'url(#at-land-clip)' }));
     gBase.appendChild(gLand);
 
@@ -615,6 +605,10 @@
     photo.decoding = 'async';
     photo.width = 1672;
     photo.height = 988;
+    if (window.matchMedia && window.matchMedia('(max-width: 440px)').matches) {
+      photo.sizes = '100vw';
+      photo.srcset = 'img/phone/footprint-photo-900.webp 900w, img/footprint-photo.webp?v=4 1672w';
+    }
     photo.src = 'img/footprint-photo.webp?v=4';
     base.parentNode.insertBefore(photo, base.nextSibling);
     stage.classList.add('is-relief');

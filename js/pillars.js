@@ -9,3 +9,9 @@
     });
   });
 })();
+
+/* Home slider: the photos of slides 2 to 4 load once the first screen is finished (see home-headings.css). */
+(function () {
+  function ready() { document.documentElement.classList.add('slides-ready'); }
+  if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+})();
