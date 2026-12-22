@@ -2098,6 +2098,26 @@ body.has-catalog-tray { padding-bottom: 84px; }
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--orange); border-bottom: 1px solid currentColor; padding-bottom: 2px;
 }
+/* Contact: "Our Taipei office" panel with the Google map. The filter turns Google's light map dark and its pin orange. */
+.visit-panel { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); background: var(--bg-tint); border: 1px solid var(--line); border-top: 3px solid var(--orange); }
+.visit-info { padding: 48px 40px; }
+.visit-info .section-title { font-size: clamp(32px, 3vw, 44px); }
+.visit-list { border-top: 1px solid var(--line); margin-bottom: 30px; }
+.visit-list > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.visit-list .label { margin-bottom: 6px; }
+.visit-list p { font-size: 16px; line-height: 1.55; color: var(--text-soft); }
+.visit-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.visit-links .map-link { margin-top: 0; }
+.visit-map { min-height: 480px; border-left: 1px solid var(--line); }
+.office-map { display: block; width: 100%; height: 100%; border: 0; background: #1b1b1b; filter: invert(0.9) hue-rotate(190deg) saturate(1.2) contrast(0.95); }
+@media (max-width: 1024px) {
+  .visit-panel { grid-template-columns: minmax(0, 1fr); }
+  .visit-map { min-height: 0; height: 380px; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 768px) {
+  .visit-info { padding: 32px 22px; }
+  .visit-map { height: 340px; }
+}
 .form-status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .btn-copy-msg {
   padding: 7px 14px; border: 1px solid var(--orange); background: transparent; color: var(--text);
