@@ -2951,9 +2951,7 @@ a.industry-tag:hover::after, a.industry-tag:focus-visible::after { width: 1em; m
   .section-statement { padding-bottom: 116px; }
 }
 
-/* 2026-12-17: Sustainability header shows the photo as exported (no brightness or colour boost);
-   zoomed out about 20%: sustainability_header_wide.jpg is Hank's 2688px export with the open sea and sky
-   extended on the left. */
+/* 2026-12-17: Sustainability header shows the photo as exported (no brightness or colour boost). */
 .page-sustainability .page-hero .site-img,
 .page-sustainability .page-hero .img-wrap:hover .site-img {
   filter: none;
