@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=42" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 </head>
 <body>
 
@@ -54,7 +53,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -75,7 +74,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/news_header.webp"><img class="site-img" src="img/news_header.webp?v=5" alt="World landmark skyline across the water at dusk" style="object-position:center 40%;" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/news_header.webp"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/news_header-780.webp 780w, img/phone/news_header-1320.webp 1320w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/news_header.webp?v=5" width="2720" height="1530" alt="World landmark skyline across the water at dusk" style="object-position:center 40%;" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">News &amp; analysis</div>
@@ -105,7 +104,7 @@
       </div>
       <div class="news-grid">
         <article class="news-card reveal" data-news-cat="petrochemicals" data-news-cat-label="Petrochemicals" data-news-sector="Petrochemicals" data-news-takeaway="Stabilizing naphtha-to-ethylene spreads improve contract visibility for Q2/Q3 downstream buyers across Asia. Contact our desk for multi-origin allocation planning.">
-          <div class="img-wrap" data-file="img/news_asia_petrochemical.jpg"><img class="site-img" src="img/news_asia_petrochemical.jpg" alt="Petrochemical market update" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_asia_petrochemical.jpg"><img class="site-img" src="img/news_asia_petrochemical.jpg" width="700" height="467" alt="Petrochemical market update" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">May 2026</span><span class="news-cat-tag">Petrochemicals</span></div>
             <h3>Asia Petrochemical Markets: Q2 2026 Outlook</h3>
@@ -114,7 +113,7 @@
           </div>
         </article>
         <article class="news-card reveal d1" data-news-cat="plastics" data-news-cat-label="Plastics" data-news-sector="Plastics" data-news-takeaway="Buyers in Southeast Asian packaging and automotive segments should book allocations early or qualify secondary equivalent grades across Formosa, SABIC, Dow and ZPC origins.">
-          <div class="img-wrap" data-file="img/news_pp_pe.jpg"><img class="site-img" src="img/news_pp_pe.jpg" alt="Plastics supply chain" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_pp_pe.jpg"><img class="site-img" src="img/news_pp_pe.jpg" width="700" height="467" alt="Plastics supply chain" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">April 2026</span><span class="news-cat-tag">Plastics</span></div>
             <h3>PP and PE Supply Chain Tightening Across Southeast Asia</h3>
@@ -123,7 +122,7 @@
           </div>
         </article>
         <article class="news-card reveal d2" data-news-cat="logistics" data-news-cat-label="Logistics" data-news-sector="Logistics" data-news-takeaway="Additional Asian port facilities reduce container turnaround delays and expand regional buffer-stock options for recurring FCL and bulk schedules.">
-          <div class="img-wrap" data-file="img/news_logistics.jpg"><img class="site-img" src="img/news_logistics.jpg" alt="Logistics" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_logistics.jpg"><img class="site-img" src="img/news_logistics.jpg" width="700" height="467" alt="Logistics" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">March 2026</span><span class="news-cat-tag">Logistics</span></div>
             <h3>URMS Expands Logistics Coordination Capability Across 5 New Ports</h3>
@@ -132,7 +131,7 @@
           </div>
         </article>
         <article class="news-card reveal" data-news-cat="textiles" data-news-cat-label="Textiles" data-news-sector="Textiles" data-news-takeaway="Normalized PTA and MEG feedstock costs create a favorable procurement window for virgin and GRS-certified recycled PSF contracts.">
-          <div class="img-wrap" data-file="img/news_polyester_web.jpg"><img class="site-img" src="img/news_polyester_web.jpg" alt="Textile market" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_polyester_web.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/news_polyester_web-full-660.webp 660w, img/phone/news_polyester_web-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/news_polyester_web.jpg" width="1600" height="1067" alt="Textile market" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">February 2026</span><span class="news-cat-tag">Textiles</span></div>
             <h3>Polyester Staple Fiber Pricing Trend Review: H1 2026</h3>
@@ -141,7 +140,7 @@
           </div>
         </article>
         <article class="news-card reveal d1" data-news-cat="energy" data-news-cat-label="Energy" data-news-sector="Energy" data-news-takeaway="Industrial buyers balancing conventional fuels with transitional energy feedstocks can structure combined term supply through URMS's energy desk.">
-          <div class="img-wrap" data-file="img/news_energy_commodity.jpg"><img class="site-img" src="img/news_energy_commodity.jpg" alt="Energy commodities" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_energy_commodity.jpg"><img class="site-img" src="img/news_energy_commodity.jpg" width="700" height="467" alt="Energy commodities" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">January 2026</span><span class="news-cat-tag">Energy</span></div>
             <h3>Energy Commodity Markets Enter 2026 With Cautious Optimism</h3>
@@ -150,7 +149,7 @@
           </div>
         </article>
         <article class="news-card reveal d2" data-news-cat="finance" data-news-cat-label="Trade Finance" data-news-sector="Trade Finance" data-news-takeaway="Mid-market processors can pair physical raw material orders with tailored credit structures backed by top-tier banks and international insurers.">
-          <div class="img-wrap" data-file="img/news_trade-finance.jpg"><img class="site-img" src="img/news_trade-finance.jpg" alt="Trade finance" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/news_trade-finance.jpg"><img class="site-img" src="img/news_trade-finance.jpg" width="700" height="402" alt="Trade finance" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
           <div class="card-body">
             <div class="news-card-meta"><span class="label">December 2025</span><span class="news-cat-tag">Trade Finance</span></div>
             <h3>URMS Trade Finance: Expanding Access For Mid-Market Buyers</h3>
@@ -196,11 +195,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -211,7 +210,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -220,7 +219,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

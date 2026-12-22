@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=42" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 </head>
 <body class="page-sustainability">
 
@@ -54,7 +53,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -75,7 +74,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/sustainability_header_new.jpg"><img class="site-img" src="img/sustainability_header_new.jpg?v=5" alt="Offshore wind turbines and low-carbon coastal industrial terminal at twilight" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/sustainability_header_new.jpg"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/sustainability_header_new-780.webp 780w, img/phone/sustainability_header_new-1320.webp 1320w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/sustainability_header_new.jpg?v=5" width="2720" height="1530" alt="Offshore wind turbines and low-carbon coastal industrial terminal at twilight" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">Sustainability</div>
@@ -89,22 +88,22 @@
       <div class="cert-grid reveal">
         <div class="cert-card">
           <div class="cert-code">GRS</div>
-          <h3>Global Recycled Standard</h3>
+          <h2>Global Recycled Standard</h2>
           <p>Verified chain-of-custody traceability on recycled polymer and textile content across Europe, North America and Asia-Pacific.</p>
         </div>
         <div class="cert-card">
           <div class="cert-code">ISO 10993</div>
-          <h3>Biocompatibility Discipline</h3>
+          <h2>Biocompatibility Discipline</h2>
           <p>Specialized medical-grade polymer sourcing aligned with clinical biocompatibility and patient-safety requirements.</p>
         </div>
         <div class="cert-card">
           <div class="cert-code">ISO 13485</div>
-          <h3>Medical Device Quality</h3>
+          <h2>Medical Device Quality</h2>
           <p>Traceable documentation and producer qualification for medical device manufacturing supply chains.</p>
         </div>
         <div class="cert-card">
           <div class="cert-code">ESG &middot; Food</div>
-          <h3>Food-Grade &amp; Carbon Data</h3>
+          <h2>Food-Grade &amp; Carbon Data</h2>
           <p>High-purity food-contact grades alongside carbon footprint and energy intensity tracking in sourcing decisions.</p>
         </div>
       </div>
@@ -113,7 +112,7 @@
 
   <section class="section section-sm section-ocean">
     <div class="ocean-media" aria-hidden="true">
-      <img class="ocean-bg" src="img/ocean_block.jpg" alt="" loading="lazy" />
+      <picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/ocean_block-837.webp 837w" sizes="560px" /><img class="ocean-bg" src="img/ocean_block.jpg" width="2000" height="1116" alt="" loading="lazy" /></picture>
     </div>
     <div class="container section-head flush">
       <div class="reveal">
@@ -135,7 +134,7 @@
         <h2 class="section-title">Certified, traceable,<br /><span>accountable</span></h2>
         <div class="orange-rule"></div>
         <figure class="framework-media">
-          <div class="img-wrap" data-file="img/sustainability_new.webp"><img class="site-img" src="img/sustainability_new.webp" alt="GRS-certified recycled polyester yarn cones, combed staple fiber and sustainable woven technical fabrics" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/sustainability_new.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/sustainability_new-full-660.webp 660w, img/phone/sustainability_new-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/sustainability_new.webp" width="2336" height="1752" alt="GRS-certified recycled polyester yarn cones, combed staple fiber and sustainable woven technical fabrics" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
         </figure>
       </div>
       <div class="framework-list">
@@ -162,7 +161,7 @@
 
   <section class="section section-dark on-dark section-statement">
     <div class="statement-media" aria-hidden="true">
-      <img class="statement-bg" src="img/sustainability_slogan_bg-new.jpeg" alt="" loading="lazy" />
+      <picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/sustainability_slogan_bg-new-820.webp 820w, img/phone/sustainability_slogan_bg-new-1400.webp 1400w" sizes="465px" /><img class="statement-bg" src="img/sustainability_slogan_bg-new.jpeg" width="2720" height="1530" alt="" loading="lazy" /></picture>
     </div>
     <div class="container">
       <p class="statement statement-stagger reveal"><span class="statement-l1">Sustainability isn&rsquo;t the end of our supply chain story.</span> <span class="statement-l2">It&rsquo;s the standard behind every decision in it.</span></p>
@@ -181,7 +180,7 @@
       </div>
       <div class="card-grid commitment-grid">
         <article class="photo-card has-link reveal">
-          <div class="img-wrap" data-file="img/sustainability_to-people.webp"><img class="site-img" src="img/sustainability_to-people.webp" alt="Maritime and supply-chain engineers inspecting cargo operations at a container terminal at dusk" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/sustainability_to-people.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/sustainability_to-people-full-660.webp 660w, img/phone/sustainability_to-people-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/sustainability_to-people.webp" width="2336" height="1752" alt="Maritime and supply-chain engineers inspecting cargo operations at a container terminal at dusk" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">01 / Ethical trade</div>
             <h3>To people</h3>
@@ -190,7 +189,7 @@
           </div>
         </article>
         <article class="photo-card has-link reveal d1">
-          <div class="img-wrap" data-file="img/sustainability_1.webp"><img class="site-img" src="img/sustainability_1.webp" alt="Three calibrated glass cylinders holding pearl-white virgin polymer resin, clear recycled PET chips, and dark carbon composite fibers" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/sustainability_1.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/sustainability_1-full-660.webp 660w, img/phone/sustainability_1-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/sustainability_1.webp" width="2336" height="1752" alt="Three calibrated glass cylinders holding pearl-white virgin polymer resin, clear recycled PET chips, and dark carbon composite fibers" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">02 / Certified materials</div>
             <h3>To product</h3>
@@ -199,7 +198,7 @@
           </div>
         </article>
         <article class="photo-card has-link reveal d2">
-          <div class="img-wrap" data-file="img/sust_environment.jpg"><img class="site-img" src="img/sust_environment.jpg" alt="Utility-scale solar arrays and clean energy grid infrastructure at dusk" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/sust_environment.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/sust_environment-full-660.webp 660w, img/phone/sust_environment-full-1152.webp 1152w" sizes="92vw" /><img class="site-img" src="img/sust_environment.jpg" width="1152" height="864" alt="Utility-scale solar arrays and clean energy grid infrastructure at dusk" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">03 / Reduced footprint</div>
             <h3>To environment</h3>
@@ -234,11 +233,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -249,7 +248,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -258,7 +257,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

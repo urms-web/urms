@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=49" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 </head>
 <body>
 
@@ -54,7 +53,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -75,7 +74,7 @@
 <main id="main">
 
   <section class="page-hero page-hero--map">
-    <div class="img-wrap" data-file="img/contact_world_map_blend.webp"><img class="site-img" src="img/contact_world_map_blend.webp" alt="Relief world map in natural colours on a deep navy ocean" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/contact_world_map_blend.webp"><picture><source media="(max-width: 768px)" type="image/webp" srcset="img/phone/contact_world_map_blend-800.webp 800w, img/phone/contact_world_map_blend-1290.webp 1290w" sizes="430px" /><img fetchpriority="high" class="site-img" src="img/contact_world_map_blend.webp" width="1800" height="957" alt="Relief world map in natural colours on a deep navy ocean" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="page-hero-content">
       <div class="container">
@@ -270,11 +269,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -285,7 +284,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -294,7 +293,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

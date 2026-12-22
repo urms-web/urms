@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=42" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 <link rel="stylesheet" href="css/why-urms.css?v=4" />
 </head>
 <body>
@@ -55,7 +54,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active" aria-current="page">About</a></li>
@@ -76,7 +75,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/corporate_headquarter_2560.jpg"><img class="site-img" src="img/corporate_headquarter_2560.jpg" alt="Glass-walled corporate headquarters lit from within at dusk, with a skybridge and reflecting pools" style="object-position:70% 70%;" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/corporate_headquarter_2560.jpg"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/corporate_headquarter_2560-780.webp 780w, img/phone/corporate_headquarter_2560-1286.webp 1286w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/corporate_headquarter_2560.jpg" width="2560" height="1429" alt="Glass-walled corporate headquarters lit from within at dusk, with a skybridge and reflecting pools" style="object-position:70% 70%;" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">About URMS</div>
@@ -94,7 +93,7 @@
         <p class="lead">Guided by the Formosa Group's management spirit in Taiwan, we provide a complete solution for the supply of a full range of products, with integrated pre- and post-sales services 24 hours a day, 7 days a week, all year round.</p>
         <p>URMS is dedicated to providing our customers and partners with high-value, personalized service, built on a thorough understanding of each client's requirements. Our success is driven by a committed strategy of innovation and continuous improvement in Sourcing, Marketing, Shipping and Financial solutions, as we conduct cross-border raw material business in every corner of the globe.</p>
       </div>
-      <div class="img-wrap img-col reveal d2" data-file="img/photo-1578575437130-527eed3abbec.jpg"><img class="site-img" src="img/photo-1578575437130-527eed3abbec.jpg" alt="Container cargo ship" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal d2" data-file="img/photo-1578575437130-527eed3abbec.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/photo-1578575437130-527eed3abbec-full-740.webp 740w, img/phone/photo-1578575437130-527eed3abbec-full-900.webp 900w" sizes="104vw" /><img class="site-img" src="img/photo-1578575437130-527eed3abbec.jpg" width="900" height="600" alt="Container cargo ship" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     </div>
   </section>
 
@@ -141,7 +140,7 @@
       </div>
       <div class="card-grid framed">
         <div class="photo-card reveal">
-          <div class="img-wrap" data-file="img/onestep.jpeg"><img class="site-img" src="img/onestep.jpeg" alt="Mission" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/onestep.jpeg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/onestep-full-740.webp 740w, img/phone/onestep-full-1360.webp 1360w" sizes="104vw" /><img class="site-img" src="img/onestep.jpeg" width="2126" height="1417" alt="Mission" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">Mission</div>
             <h3>One step ahead</h3>
@@ -149,7 +148,7 @@
           </div>
         </div>
         <div class="photo-card reveal d1">
-          <div class="img-wrap" data-file="img/trusted.jpeg"><img class="site-img" src="img/trusted.jpeg" alt="Vision" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/trusted.jpeg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/trusted-full-740.webp 740w, img/phone/trusted-full-1340.webp 1340w" sizes="103vw" /><img class="site-img" src="img/trusted.jpeg" width="1920" height="1282" alt="Vision" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">Vision</div>
             <h3>Your trusted partner</h3>
@@ -157,7 +156,7 @@
           </div>
         </div>
         <div class="photo-card reveal d2">
-          <div class="img-wrap" data-file="img/human_development.jpg"><img class="site-img" src="img/human_development.jpg" alt="Value" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+          <div class="img-wrap" data-file="img/human_development.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/human_development-full-740.webp 740w, img/phone/human_development-full-1360.webp 1360w" sizes="104vw" /><img class="site-img" src="img/human_development.jpg" width="6720" height="4480" alt="Value" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
           <div class="photo-card-body">
             <div class="label">Value</div>
             <h3>Human development first</h3>
@@ -212,11 +211,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -227,7 +226,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -236,7 +235,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

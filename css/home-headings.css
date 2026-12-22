@@ -27,11 +27,5 @@
   .section-head.num-split .intro-text { justify-self: center; max-width: 30em; margin-top: 40px; }
 }
 
-/* Phone photos: <picture> only chooses the file, the photo inside keeps its own layout */
-picture { display: contents; }
-
-/* Footer column headings are h3 on this page (same look as the h4 in site.css) */
-.footer-col h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; font-weight: 500; }
-
 /* Home slider: photos of the slides not on show wait until the first screen has loaded (js/pillars.js) */
 .js:not(.slides-ready) .hero-slide:not(.active) .img-wrap { display: none; }

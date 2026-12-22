@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=42" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 </head>
 <body>
 
@@ -54,7 +53,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -75,7 +74,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/industry_header.jpg"><img class="site-img" src="img/industry_header.jpg?v=4" alt="Coastal petrochemical complex and deepwater container port at blue hour" style="object-position:center 56%;" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/industry_header.jpg"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/industry_header-780.webp 780w, img/phone/industry_header-1320.webp 1320w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/industry_header.jpg?v=4" width="2720" height="1530" alt="Coastal petrochemical complex and deepwater container port at blue hour" style="object-position:center 56%;" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">Industry coverage</div>
@@ -100,7 +99,7 @@
   <div class="industry-detail-grid">
     <div class="container">
       <div class="industry-detail-row" id="petrochemicals">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/petro_homepage_new.webp"><img class="site-img" src="img/petro_homepage_new.webp" alt="Petrochemicals" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/petro_homepage_new.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/petro_homepage_new-full-660.webp 660w, img/phone/petro_homepage_new-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/petro_homepage_new.webp" width="2560" height="1600" alt="Petrochemicals" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 01</div>
           <h2>Petrochemicals</h2>
@@ -121,7 +120,7 @@
         </div>
       </div>
       <div class="industry-detail-row reverse" id="plastics">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" alt="Plastics" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" width="1024" height="683" alt="Plastics" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 02</div>
           <h2>Plastics</h2>
@@ -145,7 +144,7 @@
         </div>
       </div>
       <div class="industry-detail-row" id="textiles">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/polyesteryarn_image.jpg"><img class="site-img" src="img/polyesteryarn_image.jpg" alt="Polyester yarn cones on creel racks in a textile mill" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/polyesteryarn_image.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/polyesteryarn_image-full-660.webp 660w, img/phone/polyesteryarn_image-full-1200.webp 1200w" sizes="93vw" /><img class="site-img" src="img/polyesteryarn_image.jpg" width="1400" height="781" alt="Polyester yarn cones on creel racks in a textile mill" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 03</div>
           <h2>Textiles</h2>
@@ -165,7 +164,7 @@
         </div>
       </div>
       <div class="industry-detail-row reverse" id="composites">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/composites_homepage.jpg"><img class="site-img" src="img/composites_homepage.jpg" alt="Composites" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/composites_homepage.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/composites_homepage-full-660.webp 660w, img/phone/composites_homepage-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/composites_homepage.jpg" width="1400" height="787" alt="Composites" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 04</div>
           <h2>Composites</h2>
@@ -185,7 +184,7 @@
         </div>
       </div>
       <div class="industry-detail-row" id="metal">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/copper.avif"><img class="site-img" src="img/copper.avif" alt="Copper wire and cathode" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/copper.avif"><img class="site-img" src="img/copper.avif" width="1074" height="806" alt="Copper wire and cathode" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 05</div>
           <h2>Metal</h2>
@@ -204,7 +203,7 @@
         </div>
       </div>
       <div class="industry-detail-row reverse" id="energy">
-        <div class="img-wrap industry-detail-img reveal" data-file="img/energy_homepage.jpg"><img class="site-img" src="img/energy_homepage.jpg" alt="Energy and industrial projects" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+        <div class="img-wrap industry-detail-img reveal" data-file="img/energy_homepage.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/energy_homepage-full-660.webp 660w, img/phone/energy_homepage-full-1140.webp 1140w" sizes="92vw" /><img class="site-img" src="img/energy_homepage.jpg" width="1140" height="855" alt="Energy and industrial projects" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
         <div class="industry-detail-text reveal d1">
           <div class="label">Industry 06</div>
           <h2>Energy</h2>
@@ -250,11 +249,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -265,7 +264,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -274,7 +273,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

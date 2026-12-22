@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=48" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 </head>
 <body>
 
@@ -54,7 +53,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -75,7 +74,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/services_new.webp"><img class="site-img" src="img/services_new.webp?v=2" alt="Container vessel underway at golden hour" style="object-position:center 52%;" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/services_new.webp"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/services_new-780.webp 780w, img/phone/services_new-1320.webp 1320w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/services_new.webp?v=2" width="2720" height="1530" alt="Container vessel underway at golden hour" style="object-position:center 52%;" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">URMS services</div>
@@ -114,7 +113,7 @@
 
   <section class="service-detail service-detail--framed" id="sourcing">
     <div class="container split">
-      <div class="img-wrap img-col reveal" data-file="img/intelligent-sourcing.webp"><img class="site-img" src="img/intelligent-sourcing.webp" alt="Intelligent sourcing: resin silos and pipe racks at a petrochemical plant" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/intelligent-sourcing.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/intelligent-sourcing-full-880.webp 880w, img/phone/intelligent-sourcing-full-1600.webp 1600w" sizes="123vw" /><img class="site-img" src="img/intelligent-sourcing.webp" width="2720" height="1530" alt="Intelligent sourcing: resin silos and pipe racks at a petrochemical plant" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="service-meta-bar">
           <div class="section-eyebrow">Service 01</div>
@@ -137,7 +136,7 @@
   </section>
   <section class="service-detail service-detail--framed section-tint" id="marketing">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/commodity_marketing.webp"><img class="site-img" src="img/commodity_marketing.webp" alt="Commodity marketing desk with market dashboards overlooking city towers" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/commodity_marketing.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/commodity_marketing-full-880.webp 880w, img/phone/commodity_marketing-full-1600.webp 1600w" sizes="123vw" /><img class="site-img" src="img/commodity_marketing.webp" width="2720" height="1530" alt="Commodity marketing desk with market dashboards overlooking city towers" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="service-meta-bar">
           <div class="section-eyebrow">Service 02</div>
@@ -160,7 +159,7 @@
   </section>
   <section class="service-detail service-detail--framed" id="logistics">
     <div class="container split">
-      <div class="img-wrap img-col reveal" data-file="img/logistics_distribution.webp"><img class="site-img" src="img/logistics_distribution.webp" alt="Rail-served container terminal with gantry cranes at dusk" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/logistics_distribution.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/logistics_distribution-full-880.webp 880w, img/phone/logistics_distribution-full-1620.webp 1620w" sizes="124vw" /><img class="site-img" src="img/logistics_distribution.webp" width="2752" height="1536" alt="Rail-served container terminal with gantry cranes at dusk" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="service-meta-bar">
           <div class="section-eyebrow">Service 03</div>
@@ -183,7 +182,7 @@
   </section>
   <section class="service-detail service-detail--framed section-tint before-quote" id="finance">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/trade_finance.webp"><img class="site-img" src="img/trade_finance.webp" alt="Institutional banking glass towers" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/trade_finance.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/trade_finance-full-660.webp 660w, img/phone/trade_finance-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/trade_finance.webp" width="2336" height="1752" alt="Institutional banking glass towers" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="service-meta-bar">
           <div class="section-eyebrow">Service 04</div>
@@ -237,11 +236,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -252,7 +251,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -261,7 +260,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>

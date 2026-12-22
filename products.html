@@ -43,10 +43,9 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/site.css?v=42" />
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/site.css?v=50" />
 <link rel="stylesheet" href="css/grade-finder.css?v=1" />
 </head>
 <body>
@@ -55,7 +54,7 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
+    <a href="index.html" class="nav-logo" aria-label="URMS, United Raw Material Solutions Inc.: home"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /><span class="nav-logo-text" aria-hidden="true">United<br />Raw Material<br />Solutions Inc.</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -76,7 +75,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="img-wrap" data-file="img/products_header.jpg"><img class="site-img" src="img/products_header.jpg?v=2" alt="Carbon fiber weave, textile yarn cones, polymer resin pellets, and copper rods and coil" style="object-position:center 55%;" onerror="this.parentNode.classList.add('is-missing')" /></div>
+    <div class="img-wrap" data-file="img/products_header.jpg"><picture><source media="(max-width: 440px)" type="image/webp" srcset="img/phone/products_header-780.webp 780w, img/phone/products_header-1285.webp 1285w" sizes="441px" /><img fetchpriority="high" class="site-img" src="img/products_header.jpg?v=2" width="2560" height="1428" alt="Carbon fiber weave, textile yarn cones, polymer resin pellets, and copper rods and coil" style="object-position:center 55%;" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     <div class="page-hero-content">
       <div class="container">
         <div class="page-hero-eyebrow">Products &middot; B2B Raw Material Catalog</div>
@@ -114,7 +113,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" alt="A wave of white polymer pellets flowing over a deep blue background" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" width="1024" height="683" alt="A wave of white polymer pellets flowing over a deep blue background" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
     </div>
   </section>
 
@@ -178,7 +177,7 @@
 
   <section class="service-detail" id="supply">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" alt="White polymer pellets" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/plastics_homepage.webp"><img class="site-img" src="img/plastics_homepage.webp" width="1024" height="683" alt="White polymer pellets" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">From container loads<br /><span>to vessel quantities</span></h2>
@@ -211,7 +210,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/polyesteryarn_image.jpg"><img class="site-img" src="img/polyesteryarn_image.jpg" alt="Polyester yarn cones on creel racks in a textile mill" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/polyesteryarn_image.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/polyesteryarn_image-full-880.webp 880w, img/phone/polyesteryarn_image-full-1400.webp 1400w" sizes="124vw" /><img class="site-img" loading="lazy" src="img/polyesteryarn_image.jpg" width="1400" height="781" alt="Polyester yarn cones on creel racks in a textile mill" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     </div>
   </section>
 
@@ -282,7 +281,7 @@
 
   <section class="service-detail">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/textile.jpg"><img class="site-img" src="img/textile.jpg?v=2" alt="White yarn cones on creel racks in a textile mill" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/textile.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/textile-full-880.webp 880w, img/phone/textile-full-1600.webp 1600w" sizes="123vw" /><img class="site-img" src="img/textile.jpg?v=2" width="2720" height="1530" alt="White yarn cones on creel racks in a textile mill" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">Certified mills.<br /><span>Traceable supply</span></h2>
@@ -315,7 +314,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/carbon_fiber_products.jpg"><img class="site-img" src="img/carbon_fiber_products.jpg" alt="Close-up of a molded carbon fiber composite part with visible twill weave" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/carbon_fiber_products.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/carbon_fiber_products-full-880.webp 880w, img/phone/carbon_fiber_products-full-1600.webp 1600w" sizes="124vw" /><img class="site-img" loading="lazy" src="img/carbon_fiber_products.jpg" width="1600" height="893" alt="Close-up of a molded carbon fiber composite part with visible twill weave" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     </div>
   </section>
 
@@ -386,7 +385,7 @@
 
   <section class="service-detail">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/composites.jpeg"><img class="site-img" src="img/composites.jpeg" alt="Carbon fiber composite material" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/composites.jpeg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/composites-full-660.webp 660w, img/phone/composites-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/composites.jpeg" width="1280" height="960" alt="Carbon fiber composite material" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">Technical know-how.<br /><span>Qualified grades</span></h2>
@@ -419,7 +418,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/copper.avif"><img class="site-img" src="img/copper.avif" alt="Copper wire and cathode" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/copper.avif"><img class="site-img" loading="lazy" src="img/copper.avif" width="1074" height="806" alt="Copper wire and cathode" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
     </div>
   </section>
 
@@ -490,7 +489,7 @@
 
   <section class="service-detail">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/photo-1578575437130-527eed3abbec.jpg"><img class="site-img" src="img/photo-1578575437130-527eed3abbec.jpg" alt="Container ship at port" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/photo-1578575437130-527eed3abbec.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/photo-1578575437130-527eed3abbec-full-740.webp 740w, img/phone/photo-1578575437130-527eed3abbec-full-900.webp 900w" sizes="104vw" /><img class="site-img" src="img/photo-1578575437130-527eed3abbec.jpg" width="900" height="600" alt="Container ship at port" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">One platform.<br /><span>Contract to delivery</span></h2>
@@ -523,7 +522,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/petro_homepage_new.webp"><img class="site-img" src="img/petro_homepage_new.webp" alt="Petrochemical plant with storage spheres at sunset" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/petro_homepage_new.webp"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/petro_homepage_new-full-800.webp 800w, img/phone/petro_homepage_new-full-1440.webp 1440w" sizes="110vw" /><img class="site-img" loading="lazy" src="img/petro_homepage_new.webp" width="2560" height="1600" alt="Petrochemical plant with storage spheres at sunset" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     </div>
   </section>
 
@@ -600,7 +599,7 @@
 
   <section class="service-detail">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/petro.jpg"><img class="site-img" src="img/petro.jpg" alt="Refinery distillation towers" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/petro.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/petro-full-660.webp 660w, img/phone/petro-full-1200.webp 1200w" sizes="92vw" /><img class="site-img" src="img/petro.jpg" width="1200" height="1200" alt="Refinery distillation towers" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">Refinery to plant.<br /><span>Reliable allocations</span></h2>
@@ -633,7 +632,7 @@
           <a href="contact.html?interest=Product+Quote+%2F+RFQ" class="btn-outline">Request a quote &rarr;</a>
         </div>
       </div>
-      <div class="img-wrap sector-photo reveal d1" data-file="img/energy_homepage.jpg"><img class="site-img" src="img/energy_homepage.jpg" alt="Solar panels on an industrial roof at sunrise" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap sector-photo reveal d1" data-file="img/energy_homepage.jpg"><picture><source media="(max-width: 480px)" type="image/webp" srcset="img/phone/energy_homepage-full-660.webp 660w, img/phone/energy_homepage-full-1140.webp 1140w" sizes="92vw" /><img class="site-img" loading="lazy" src="img/energy_homepage.jpg" width="1140" height="855" alt="Solar panels on an industrial roof at sunrise" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></picture></div>
     </div>
   </section>
 
@@ -698,7 +697,7 @@
 
   <section class="service-detail">
     <div class="container split reverse">
-      <div class="img-wrap img-col reveal" data-file="img/photo-1473341304170-971dccb5ac1e.jpg"><img class="site-img" src="img/photo-1473341304170-971dccb5ac1e.jpg" alt="High-voltage power lines at sunset" loading="lazy" onerror="this.parentNode.classList.add('is-missing')" /></div>
+      <div class="img-wrap img-col reveal" data-file="img/photo-1473341304170-971dccb5ac1e.jpg"><img class="site-img" src="img/photo-1473341304170-971dccb5ac1e.jpg" width="900" height="600" alt="High-voltage power lines at sunset" loading="lazy" onerror="this.closest('.img-wrap').classList.add('is-missing')" /></div>
       <div class="text-col reveal d1">
         <div class="section-eyebrow">How we supply</div>
         <h2 class="section-title">Multi-origin supply.<br /><span>Long-term contracts</span></h2>
@@ -786,11 +785,11 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-logo"><img src="img/logo.svg?v=2" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
+        <div class="brand-logo"><img src="img/logo.svg?v=2" width="107" height="29" alt="URMS" onerror="var s=document.createElement('span');s.className='wordmark';s.textContent='URMS';this.replaceWith(s);" /></div>
         <p>United Raw Material Solutions Inc. A leading global supply chain platform managing a diversified portfolio of raw materials and products across the Petrochemical, Plastic, Textile, Composite, Metal and Energy industries.</p>
       </div>
       <div class="footer-col">
-        <h4>Industries</h4>
+        <h3>Industries</h3>
         <ul>
           <li><a href="industries.html#petrochemicals">Petrochemicals</a></li>
           <li><a href="industries.html#plastics">Plastics</a></li>
@@ -801,7 +800,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="services.html#sourcing">Sourcing</a></li>
           <li><a href="services.html#marketing">Marketing</a></li>
@@ -810,7 +809,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="products.html">Products</a></li>
