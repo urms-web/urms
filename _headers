@@ -1,0 +1,13 @@
+# Keep the Cloudflare test addresses out of Google; only www.urms.com should be listed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Internal notes, not web pages
+/README.md
+  X-Robots-Tag: noindex
+
+/tds/README.txt
+  X-Robots-Tag: noindex
